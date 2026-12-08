@@ -14,6 +14,7 @@ export const meta = {
   email: "akandwanahojonan256@gmail.com",
   whatsapp: "https://wa.me/256756348528",
   github: "https://github.com/RWANGOGA",
+  huggingface: "https://huggingface.co/Akandwanaho",
   status: "Available for new work",
 };
 
@@ -101,7 +102,7 @@ export const projects: Project[] = [
     title: "AI Avatar & Interview Platform",
     description:
       "Multilingual conversational platform built for Akademia. Three.js/VRM avatar frontend, FastAPI backend with PostgreSQL and Redis, Deepgram for speech recognition, Groq for language generation, and Edge-TTS for synthesis. Supports English and Japanese. Led a nine-person engineering team.",
-    url: "#",
+    url: "https://ai-avatar.akademia.co.jp",
   },
   {
     id: "dyna-wisdom",
@@ -109,7 +110,7 @@ export const projects: Project[] = [
     title: "Dyna Wisdom Uganda — ai-pod.net",
     description:
       "Full production rebuild for a consulting firm. Next.js frontend with Framer Motion, FastAPI backend, transactional email via Resend, containerised with Docker, and deployed behind Nginx. Handled the rebrand end-to-end.",
-    url: "https://ai-pod.net",
+    url: "https://ai-pod.net/products",
   },
   {
     id: "medical-vqa",
@@ -124,7 +125,7 @@ export const projects: Project[] = [
     title: "Simtack — Clinical Triage System",
     description:
       "Flutter and FastAPI triage application designed for patients with speech impairments. Features a 3D anatomical body map for symptom localisation, SHAP-based explainability for clinical decisions, and a RAG module over anatomy reference texts. IEEE Access paper under revision.",
-    url: "#",
+    url: "https://rwangoga.github.io/Simulation-app",
   },
   {
     id: "amr-cds",
@@ -132,7 +133,7 @@ export const projects: Project[] = [
     title: "AMR-CDS",
     description:
       "Antimicrobial resistance clinical decision support system. FastAPI and SQLModel backend with a PostgreSQL data layer, Expo React Native mobile client, and a discussion channel restricted to verified medical staff.",
-    url: "#",
+    url: "https://rwangoga.github.io/medical/",
   },
   {
     id: "landtrack",
@@ -154,7 +155,7 @@ export const projects: Project[] = [
     title: "Global Internship & Jobs Platform",
     description:
       "Web platform for connecting students and graduates with internship and employment opportunities across borders.",
-    url: "#",
+    url: "https://rwangoga.github.io/Global-inetrnship",
   },
   {
     id: "mu-katale",
@@ -162,7 +163,7 @@ export const projects: Project[] = [
     title: "Mu Katale — Market Platform",
     description:
       "Central digital marketplace serving hotels, schools, restaurants, and households around Wandegeya Market. Vendor tools for inventory management, order tracking, and payment processing.",
-    url: "#",
+    url: "https://rwangoga.github.io/clone-central-market-repo/",
   },
   {
     id: "lingua-bridge",
@@ -170,7 +171,7 @@ export const projects: Project[] = [
     title: "LinguaBridge",
     description:
       "One-to-one English tutoring platform targeting learners in Japan and Vietnam. Nine-screen application built with Next.js, TypeScript, and a FastAPI backend. Designed around scheduled live sessions.",
-    url: "#",
+    url: "https://langapp-1.onrender.com",
   },
   {
     id: "fluent-ai",
