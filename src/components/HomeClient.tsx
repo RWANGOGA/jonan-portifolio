@@ -1,9 +1,10 @@
 "use client";
 
+import { useState, useRef } from "react";
 import Link from "next/link";
 import { type Project } from "@/lib/data";
 
-const tagVar: Record<string, string> = {
+const tagColor: Record<string, string> = {
   "Platform":   "var(--tag-platform)",
   "Full-stack": "var(--tag-full)",
   "Research":   "var(--tag-research)",
@@ -28,147 +29,336 @@ export default function HomeClient({ name, tagline, status, skillChips, featured
 
   return (
     <>
-      {/* ── Hero ── */}
+      {/* ════════════════════════════════
+          HERO
+      ════════════════════════════════ */}
       <section style={{
         minHeight: "calc(100vh - 64px)",
-        display: "flex", alignItems: "center",
+        display: "flex", flexDirection: "column", justifyContent: "center",
         padding: "80px 32px 64px",
+        position: "relative", overflow: "hidden",
       }}>
-        <div style={{ maxWidth: "1120px", margin: "0 auto", width: "100%" }}>
 
-          {/* Availability */}
+        {/* Subtle radial glow behind the name — gives depth without noise */}
+        <div style={{
+          position: "absolute", top: "30%", left: "50%",
+          transform: "translate(-50%, -50%)",
+          width: "700px", height: "400px", borderRadius: "50%",
+          background: "radial-gradient(ellipse, rgba(155,159,192,0.06) 0%, transparent 70%)",
+          pointerEvents: "none",
+        }} />
+
+        <div style={{ maxWidth: "1120px", margin: "0 auto", width: "100%", position: "relative" }}>
+
+          {/* Status badge */}
           <div style={{
             display: "inline-flex", alignItems: "center", gap: "8px",
-            color: "var(--avail)", fontSize: "12px", letterSpacing: "0.2px",
+            color: "var(--avail)", fontSize: "12px", fontWeight: 500, letterSpacing: "0.3px",
             backgroundColor: "var(--avail-dim)", border: "1px solid var(--avail-line)",
-            borderRadius: "4px", padding: "5px 12px", marginBottom: "44px",
+            borderRadius: "4px", padding: "6px 14px", marginBottom: "52px",
           }}>
-            <span style={{ width: "5px", height: "5px", borderRadius: "50%", backgroundColor: "var(--avail)", display: "inline-block" }} />
+            <span style={{
+              width: "6px", height: "6px", borderRadius: "50%",
+              backgroundColor: "var(--avail)", display: "inline-block",
+            }} />
             {status}
           </div>
 
-          {/* Name */}
-          <h1 style={{
-            fontSize: "clamp(36px, 6vw, 68px)", fontWeight: 500, lineHeight: 1.08,
-            letterSpacing: "-1.5px", color: "var(--text)", marginBottom: "10px",
-          }}>
-            {first}
-          </h1>
-          <h1 style={{
-            fontSize: "clamp(36px, 6vw, 68px)", fontWeight: 500, lineHeight: 1.08,
-            letterSpacing: "-1.5px", color: "var(--text-2)", marginBottom: "36px",
-          }}>
-            {last}
-          </h1>
+          {/* Name — two-tone, large */}
+          <div style={{ marginBottom: "32px" }}>
+            <h1 style={{
+              fontSize: "clamp(52px, 9vw, 96px)", fontWeight: 600,
+              lineHeight: 0.95, letterSpacing: "-3px",
+              color: "var(--text)", display: "block",
+            }}>
+              {first}
+            </h1>
+            <h1 style={{
+              fontSize: "clamp(52px, 9vw, 96px)", fontWeight: 600,
+              lineHeight: 0.95, letterSpacing: "-3px",
+              color: "var(--text-3)", display: "block",
+            }}>
+              {last}
+            </h1>
+          </div>
 
+          {/* Title line */}
           <p style={{
-            fontSize: "16px", color: "var(--text-2)", lineHeight: 1.8,
-            maxWidth: "520px", marginBottom: "52px",
+            fontSize: "clamp(14px, 1.6vw, 18px)", color: "var(--text-2)",
+            fontWeight: 400, letterSpacing: "-0.2px", marginBottom: "20px",
+            maxWidth: "600px", lineHeight: 1.5,
+          }}>
+            Software Engineer — Full-Stack · Cloud · Cybersecurity · Machine Learning
+          </p>
+
+          {/* Tagline */}
+          <p style={{
+            fontSize: "15px", color: "var(--text-3)", lineHeight: 1.8,
+            maxWidth: "520px", marginBottom: "56px",
           }}>
             {tagline}
           </p>
 
           {/* CTAs */}
-          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "72px" }}>
-            <Link href="/contact"
-              style={{
-                display: "inline-flex", alignItems: "center",
-                fontSize: "13px", fontWeight: 500, color: "var(--text)",
-                border: "1px solid var(--border-mid)", backgroundColor: "var(--bg-card)",
-                padding: "11px 22px", borderRadius: "6px", transition: "border-color 0.2s",
-              }}
-              onMouseEnter={e => (e.currentTarget.style.borderColor = "var(--accent)")}
-              onMouseLeave={e => (e.currentTarget.style.borderColor = "var(--border-mid)")}
-            >
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "80px" }}>
+            <HoverLink href="/contact" primary>
               Get in touch
-            </Link>
-            <Link href="/work"
-              style={{
-                display: "inline-flex", alignItems: "center",
-                fontSize: "13px", fontWeight: 400, color: "var(--text-2)",
-                padding: "11px 22px", borderRadius: "6px",
-                border: "1px solid transparent", transition: "color 0.2s",
-              }}
-              onMouseEnter={e => (e.currentTarget.style.color = "var(--text)")}
-              onMouseLeave={e => (e.currentTarget.style.color = "var(--text-2)")}
-            >
-              View work &rarr;
-            </Link>
+            </HoverLink>
+            <HoverLink href="/work">
+              View work →
+            </HoverLink>
+            <HoverLink href="/about">
+              About me
+            </HoverLink>
           </div>
 
-          {/* Skill chips */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "7px" }}>
-            {skillChips.map(s => (
-              <span key={s} style={{
-                fontSize: "11px", padding: "4px 11px", borderRadius: "4px",
-                backgroundColor: "var(--bg-card)", border: "1px solid var(--border)",
-                color: "var(--text-3)", letterSpacing: "0.2px",
-              }}>{s}</span>
+          {/* Skill chips — brighter, larger */}
+          <div>
+            <p style={{
+              fontSize: "10px", fontWeight: 600, letterSpacing: "1.2px",
+              color: "var(--text-3)", textTransform: "uppercase", marginBottom: "12px",
+            }}>
+              Technologies
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+              {skillChips.map(s => (
+                <span key={s} style={{
+                  fontSize: "12px", padding: "5px 13px", borderRadius: "4px",
+                  backgroundColor: "var(--bg-card)", border: "1px solid var(--border-mid)",
+                  color: "var(--text-2)", letterSpacing: "0.1px", fontWeight: 400,
+                }}>
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          WHAT I DO — discipline strip
+      ════════════════════════════════ */}
+      <section style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+        <div style={{
+          maxWidth: "1120px", margin: "0 auto",
+          display: "grid", gridTemplateColumns: "repeat(4, 1fr)",
+          gap: "0",
+        }} className="strip-grid">
+          {[
+            { label: "Full-Stack", sub: "FastAPI · Next.js · React" },
+            { label: "Cloud & DevOps", sub: "Docker · CI/CD · Nginx" },
+            { label: "Cybersecurity", sub: "Pen testing · Secure arch." },
+            { label: "Machine Learning", sub: "Vision · Speech · NLP" },
+          ].map((item, i, arr) => (
+            <div key={item.label} style={{
+              padding: "28px 28px",
+              borderRight: i < arr.length - 1 ? "1px solid var(--border)" : "none",
+            }}>
+              <p style={{
+                fontSize: "14px", fontWeight: 500, color: "var(--text)",
+                marginBottom: "6px", letterSpacing: "-0.2px",
+              }}>
+                {item.label}
+              </p>
+              <p style={{ fontSize: "12px", color: "var(--text-3)" }}>{item.sub}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          FEATURED WORK
+      ════════════════════════════════ */}
+      <section style={{ padding: "88px 32px 100px" }}>
+        <div style={{ maxWidth: "1120px", margin: "0 auto" }}>
+
+          {/* Section header */}
+          <div style={{
+            display: "flex", justifyContent: "space-between",
+            alignItems: "flex-end", marginBottom: "48px",
+            flexWrap: "wrap", gap: "16px",
+          }}>
+            <div>
+              <p style={{
+                fontSize: "11px", fontWeight: 600, letterSpacing: "1.2px",
+                color: "var(--text-3)", textTransform: "uppercase", marginBottom: "10px",
+              }}>
+                Selected work
+              </p>
+              <h2 style={{
+                fontSize: "clamp(24px, 3.5vw, 36px)", fontWeight: 600,
+                letterSpacing: "-0.8px", color: "var(--text)", lineHeight: 1.1,
+              }}>
+                Featured projects
+              </h2>
+            </div>
+            <AllProjectsLink />
+          </div>
+
+          {/* Cards */}
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: "16px",
+          }} className="card-grid">
+            {featured.map((p, i) => (
+              <ProjectCard key={p.id} project={p} index={i} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Divider ── */}
-      <div style={{ borderTop: "1px solid var(--border)" }} />
-
-      {/* ── Featured work ── */}
-      <section style={{ padding: "80px 32px" }}>
-        <div style={{ maxWidth: "1120px", margin: "0 auto" }}>
-          <div style={{
-            display: "flex", justifyContent: "space-between",
-            alignItems: "baseline", marginBottom: "40px", flexWrap: "wrap", gap: "12px",
-          }}>
-            <h2 style={{ fontSize: "13px", fontWeight: 500, color: "var(--text-2)", letterSpacing: "0.1px" }}>
-              Selected work
-            </h2>
-            <Link href="/work"
-              style={{ fontSize: "12px", color: "var(--text-3)", letterSpacing: "0.1px", transition: "color 0.2s" }}
-              onMouseEnter={e => (e.currentTarget.style.color = "var(--text)")}
-              onMouseLeave={e => (e.currentTarget.style.color = "var(--text-3)")}
-            >
-              All projects &rarr;
-            </Link>
-          </div>
-
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-            gap: "1px", border: "1px solid var(--border)",
-          }}>
-            {featured.map(p => <ProjectCard key={p.id} project={p} />)}
-          </div>
-        </div>
-      </section>
+      <style>{`
+        @media (max-width: 860px) {
+          .strip-grid { grid-template-columns: 1fr 1fr !important; }
+          .card-grid  { grid-template-columns: 1fr 1fr !important; }
+        }
+        @media (max-width: 560px) {
+          .strip-grid { grid-template-columns: 1fr !important; }
+          .card-grid  { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
     </>
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
-  const color = tagVar[project.tag] ?? "var(--accent)";
+/* ── Hover link button ── */
+function HoverLink({ href, children, primary }: {
+  href: string; children: React.ReactNode; primary?: boolean;
+}) {
+  const [h, setH] = useState(false);
+  return (
+    <Link href={href}
+      onMouseEnter={() => setH(true)}
+      onMouseLeave={() => setH(false)}
+      style={{
+        display: "inline-flex", alignItems: "center",
+        fontSize: "13px", fontWeight: primary ? 600 : 400,
+        padding: "12px 24px", borderRadius: "6px",
+        transition: "all 0.2s",
+        ...(primary ? {
+          color: "var(--bg)",
+          backgroundColor: h ? "var(--text)" : "var(--text-2)",
+          border: "1px solid transparent",
+        } : {
+          color: h ? "var(--text)" : "var(--text-2)",
+          backgroundColor: h ? "var(--bg-card-2)" : "var(--bg-card)",
+          border: `1px solid ${h ? "var(--border-mid)" : "var(--border)"}`,
+        }),
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/* ── "All projects" link ── */
+function AllProjectsLink() {
+  const [h, setH] = useState(false);
+  return (
+    <Link href="/work"
+      onMouseEnter={() => setH(true)}
+      onMouseLeave={() => setH(false)}
+      style={{
+        display: "inline-flex", alignItems: "center", gap: "6px",
+        fontSize: "13px", fontWeight: 500,
+        color: h ? "var(--text)" : "var(--text-2)",
+        transition: "color 0.2s",
+        paddingBottom: "2px",
+        borderBottom: `1px solid ${h ? "var(--border-mid)" : "transparent"}`,
+      }}
+    >
+      View all projects
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </Link>
+  );
+}
+
+/* ── Project card — varied shapes, mouse-track orb ── */
+const cardShapes: React.CSSProperties[] = [
+  { borderRadius: "0 32px 0 0" },
+  { borderRadius: "0" },
+  { borderRadius: "0 0 32px 0" },
+];
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const color = tagColor[project.tag] ?? "var(--accent)";
+  const [hovered, setHovered] = useState(false);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const ref = useRef<HTMLDivElement>(null);
+  const shape = cardShapes[index % cardShapes.length];
+
+  function onMove(e: React.MouseEvent<HTMLDivElement>) {
+    const r = ref.current?.getBoundingClientRect();
+    if (r) setPos({ x: e.clientX - r.left, y: e.clientY - r.top });
+  }
 
   return (
-    <div style={{
-      backgroundColor: "var(--bg-card)", padding: "28px 28px 24px",
-      display: "flex", flexDirection: "column", gap: "14px",
-    }}>
-      <span style={{ fontSize: "11px", fontWeight: 500, color, letterSpacing: "0.3px" }}>
+    <div
+      ref={ref}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onMouseMove={onMove}
+      style={{
+        position: "relative", overflow: "hidden",
+        backgroundColor: hovered ? "var(--bg-card-2)" : "var(--bg-card)",
+        border: `1px solid ${hovered ? "var(--border-mid)" : "var(--border)"}`,
+        padding: "28px 26px 24px",
+        display: "flex", flexDirection: "column", gap: "14px",
+        transition: "background-color 0.2s, border-color 0.2s",
+        cursor: "default", minHeight: "220px",
+        ...shape,
+      }}
+    >
+      {/* Light orb */}
+      {hovered && (
+        <div style={{
+          position: "absolute", pointerEvents: "none",
+          width: "240px", height: "240px", borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(255,255,255,0.045) 0%, transparent 65%)",
+          left: pos.x - 120, top: pos.y - 120,
+          transition: "left 0.04s linear, top 0.04s linear",
+        }} />
+      )}
+
+      {/* Tag */}
+      <span style={{
+        fontSize: "11px", fontWeight: 600, letterSpacing: "0.5px",
+        color, textTransform: "uppercase",
+        opacity: hovered ? 1 : 0.8, transition: "opacity 0.2s",
+      }}>
         {project.tag}
       </span>
-      <h3 style={{ fontSize: "15px", fontWeight: 500, color: "var(--text)", lineHeight: 1.4, letterSpacing: "-0.2px" }}>
+
+      {/* Title */}
+      <h3 style={{
+        fontSize: "16px", fontWeight: 600, letterSpacing: "-0.3px",
+        color: hovered ? "var(--text)" : "var(--text)",
+        lineHeight: 1.35,
+      }}>
         {project.title}
       </h3>
-      <p style={{ fontSize: "13px", lineHeight: 1.75, color: "var(--text-2)", flex: 1 }}>
+
+      {/* Description */}
+      <p style={{
+        fontSize: "13px", lineHeight: 1.78, flex: 1,
+        color: hovered ? "var(--text-2)" : "var(--text-3)",
+        transition: "color 0.25s",
+      }}>
         {project.description}
       </p>
+
+      {/* Link */}
       {project.url && project.url !== "#" && (
         <a href={project.url} target="_blank" rel="noopener noreferrer"
           style={{
             display: "inline-flex", alignItems: "center", gap: "5px",
-            fontSize: "12px", color: "var(--text-3)", marginTop: "4px", transition: "color 0.2s",
+            fontSize: "12px", fontWeight: 500,
+            color: hovered ? "var(--text-2)" : "var(--text-3)",
+            marginTop: "4px", transition: "color 0.2s",
           }}
-          onMouseEnter={e => (e.currentTarget.style.color = "var(--text)")}
-          onMouseLeave={e => (e.currentTarget.style.color = "var(--text-3)")}
         >
           Visit site
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
