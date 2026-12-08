@@ -52,6 +52,16 @@ export default function Footer() {
               </svg>
               GitHub
             </a>
+            <a href={meta.huggingface} target="_blank" rel="noopener noreferrer"
+              style={{ fontSize: "12px", color: "var(--text-3)", transition: "color 0.2s", display: "flex", alignItems: "center", gap: "5px" }}
+              onMouseEnter={e => e.currentTarget.style.color = "var(--text)"}
+              onMouseLeave={e => e.currentTarget.style.color = "var(--text-3)"}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+              </svg>
+              Hugging Face
+            </a>
           </div>
         </div>
 

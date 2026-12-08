@@ -123,8 +123,19 @@ function Card({ project }: { project: Project }) {
         gap: "0",
         transition: "background-color 0.18s",
         minHeight: "240px",
+        position: "relative",
+        cursor: hasLink ? "pointer" : "default",
       }}
     >
+      {/* Whole card is clickable when the project has a live URL */}
+      {hasLink && (
+        <a
+          href={project.url} target="_blank" rel="noopener noreferrer"
+          aria-label={`Visit ${project.title}`}
+          style={{ position: "absolute", inset: 0, zIndex: 1 }}
+        />
+      )}
+
       {/* Top row: tag + link arrow */}
       <div style={{
         display: "flex", justifyContent: "space-between",
@@ -140,24 +151,23 @@ function Card({ project }: { project: Project }) {
         </span>
 
         {hasLink && (
-          <a
-            href={project.url} target="_blank" rel="noopener noreferrer"
-            style={{
-              width: "28px", height: "28px",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              border: "1px solid",
-              borderColor: hovered ? "var(--border-mid)" : "var(--border)",
-              borderRadius: "2px",
-              color: hovered ? "var(--text)" : "var(--text-3)",
-              transition: "border-color 0.18s, color 0.18s",
-              flexShrink: 0,
-            }}
-            aria-label={`Visit ${project.title}`}
-          >
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
-            </svg>
-          </a>
+        <span
+          aria-hidden="true"
+          style={{
+            width: "28px", height: "28px",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            border: "1px solid",
+            borderColor: hovered ? "var(--border-mid)" : "var(--border)",
+            borderRadius: "2px",
+            color: hovered ? "var(--text)" : "var(--text-3)",
+            transition: "border-color 0.18s, color 0.18s",
+            flexShrink: 0,
+          }}
+        >
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </span>
         )}
       </div>
 

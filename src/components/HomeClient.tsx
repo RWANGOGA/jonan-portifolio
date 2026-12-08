@@ -289,6 +289,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const ref = useRef<HTMLDivElement>(null);
   const shape = cardShapes[index % cardShapes.length];
+  const hasLink = !!project.url && project.url !== "#";
 
   function onMove(e: React.MouseEvent<HTMLDivElement>) {
     const r = ref.current?.getBoundingClientRect();
@@ -308,10 +309,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         padding: "28px 26px 24px",
         display: "flex", flexDirection: "column", gap: "14px",
         transition: "background-color 0.2s, border-color 0.2s",
-        cursor: "default", minHeight: "220px",
+        cursor: hasLink ? "pointer" : "default", minHeight: "220px",
         ...shape,
       }}
     >
+      {/* Whole card is clickable when the project has a live URL */}
+      {hasLink && (
+        <a
+          href={project.url} target="_blank" rel="noopener noreferrer"
+          aria-label={`Visit ${project.title}`}
+          style={{ position: "absolute", inset: 0, zIndex: 1 }}
+        />
+      )}
+
       {/* Light orb */}
       {hovered && (
         <div style={{
@@ -350,9 +360,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         {project.description}
       </p>
 
-      {/* Link */}
-      {project.url && project.url !== "#" && (
-        <a href={project.url} target="_blank" rel="noopener noreferrer"
+      {/* Link hint — the whole card is the clickable target */}
+      {hasLink && (
+        <span
+          aria-hidden="true"
           style={{
             display: "inline-flex", alignItems: "center", gap: "5px",
             fontSize: "12px", fontWeight: 500,
@@ -364,7 +375,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
           </svg>
-        </a>
+        </span>
       )}
     </div>
   );

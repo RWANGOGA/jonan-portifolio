@@ -68,6 +68,12 @@ export default function ContactPage() {
                 github.com/RWANGOGA
               </a>
             </div>
+            <div style={{ padding: "14px 18px", borderTop: "1px solid var(--border)" }}>
+              <p style={{ fontSize: "10px", fontWeight: 500, letterSpacing: "0.8px", color: "var(--text-3)", textTransform: "uppercase", marginBottom: "4px" }}>Hugging Face</p>
+              <a href={meta.huggingface} target="_blank" rel="noopener noreferrer" className="fact-link">
+                huggingface.co/Akandwanaho
+              </a>
+            </div>
           </div>
         </div>
 

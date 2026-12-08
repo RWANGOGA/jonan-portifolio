@@ -341,11 +341,12 @@ export default function AboutClient() {
       </div>
 
       {/* ══ FACTS ══ */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2px", backgroundColor: "var(--border)", marginBottom: "88px" }} className="facts-grid">
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "2px", backgroundColor: "var(--border)", marginBottom: "88px" }} className="facts-grid">
         {[
           { label: "Location",     value: meta.location, href: null },
           { label: "Current role", value: meta.now,      href: null },
           { label: "GitHub",       value: "github.com/RWANGOGA", href: meta.github },
+          { label: "Hugging Face", value: "huggingface.co/Akandwanaho", href: meta.huggingface },
         ].map((f, i) => (
           <Reveal key={f.label} delay={i * 60} style={{ backgroundColor: "var(--bg-card)", padding: "24px 28px" }}>
             <p style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "1px", color: "var(--text-3)", textTransform: "uppercase", marginBottom: "8px" }}>{f.label}</p>
