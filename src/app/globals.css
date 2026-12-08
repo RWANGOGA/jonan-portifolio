@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --bg:          #0c0c0e;
+    --bg-card:     #111114;
+    --bg-input:    #17171b;
+
+    /* Borders — very faint */
+    --border:      #1e1e24;
+    --border-mid:  #2a2a34;
+
+    /* Typography */
+    --text:        #e2e2e8;
+    --text-2:      #9898a8;
+    --text-3:      #55555f;
+
+    /* Accent — a washed, low-saturation slate-blue that fades naturally */
+    --accent:      #8b8fa8;
+    --accent-dim:  rgba(139,143,168,0.08);
+    --accent-line: rgba(139,143,168,0.18);
+
+    /* Semantic — all desaturated, perishing tones */
+    --avail:       #6b8f71;   /* muted sage green  */
+    --avail-dim:   rgba(107,143,113,0.08);
+    --avail-line:  rgba(107,143,113,0.18);
+
+    --tag-platform: #7c8fa6;  /* steel blue        */
+    --tag-full:     #7a8c7e;  /* sage              */
+    --tag-research: #957d8a;  /* dusty rose        */
+    --tag-health:   #7d9494;  /* faded teal        */
+    --tag-civic:    #9a9070;  /* warm sand         */
+    --tag-web:      #7a8fa8;  /* cool slate        */
+    --tag-commerce: #9a8070;  /* burnt sand        */
+    --tag-edu:      #8880a0;  /* muted lavender    */
+    --tag-tools:    #707080;  /* neutral slate     */
+    --tag-devops:   #7a8c7e;  /* sage              */
+    --tag-security: #957d8a;  /* dusty rose        */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 2px; }
+}
