@@ -4,13 +4,29 @@ import { meta } from "@/lib/data";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
+const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: `${meta.name} — ${meta.title}`, template: `%s | ${meta.name}` },
   description: meta.bio,
+  alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
+    url: "/",
+    siteName: meta.name,
+    locale: "en_US",
     title: `${meta.name} — ${meta.title}`,
     description: meta.bio,
-    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${meta.name} — ${meta.title}`,
+    description: meta.bio,
   },
 };
 

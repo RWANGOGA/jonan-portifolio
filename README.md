@@ -3,7 +3,7 @@
 Personal portfolio for **Jonan Akandwanaho**, Software Engineer.  
 Built with Next.js 16, React 19, TypeScript 5, and Tailwind CSS 4.
 
-**Live:** _add your Vercel URL here after first deploy_  
+**Live:** _set `SITE_URL` in your environment after first deploy_  
 **GitHub:** https://github.com/RWANGOGA/portifolia-jonan
 
 ---
@@ -32,7 +32,8 @@ src/
 │   ├── about/page.tsx          # About — delegates to AboutClient
 │   ├── work/page.tsx           # Work — filterable project grid
 │   ├── contact/page.tsx        # Contact form + direct links
-│   └── api/contact/route.ts   # POST /api/contact
+│   ├── opengraph-image.tsx     # Generated OG/Twitter share image
+│   └── api/contact/route.ts   # POST /api/contact — sends email via Resend
 ├── components/
 │   ├── Nav.tsx                 # Sticky navbar, mobile drawer
 │   ├── Footer.tsx              # Footer with year via useEffect
@@ -90,10 +91,14 @@ In your Vercel project → **Settings → Environment Variables**, add:
 
 | Variable | Value |
 |---|---|
+| `SITE_URL` | Canonical site URL, e.g. `https://portifolia-jonan.vercel.app` (used for metadata and OG image URLs) |
 | `RESEND_API_KEY` | Your Resend API key (for real email from the contact form) |
 | `CONTACT_TO_EMAIL` | The address that receives submissions |
+| `CONTACT_FROM_EMAIL` | Optional sender, e.g. `Portfolio <hello@yourdomain.com>`; defaults to Resend's onboarding sender |
 
-Without these the form still works — submissions are logged to the function console instead of emailed.
+`SITE_URL` is optional on Vercel — `VERCEL_PROJECT_PRODUCTION_URL` is used automatically when it is unset.
+
+For the contact form: if both `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are set, messages are emailed. If neither is set, submissions are logged to the function console instead. If only one is set, the route returns an error rather than silently dropping messages.
 
 ### Redeploy after changes
 
@@ -132,23 +137,22 @@ npm start       # serve the production build on :3000
 
 ---
 
-## Contact form — adding real email
+## Contact form — email delivery
 
-Open `src/app/api/contact/route.ts`. Replace the `console.log` block with:
+The route at `src/app/api/contact/route.ts` already sends email through
+[Resend](https://resend.com); `resend` is installed as a dependency.
 
-```ts
-import { Resend } from "resend";
-const resend = new Resend(process.env.RESEND_API_KEY);
+To enable delivery:
 
-await resend.emails.send({
-  from: "Portfolio <noreply@yourdomain.com>",
-  to: process.env.CONTACT_TO_EMAIL!,
-  subject: `New message from ${name}`,
-  text: `From: ${name} <${email}>\n\n${message}`,
-});
-```
+1. Create a Resend account and an API key.
+2. Verify a sending domain (or use `onboarding@resend.dev` for testing — it only
+   delivers to your own account address).
+3. Add `RESEND_API_KEY` and `CONTACT_TO_EMAIL` to `.env.local` (and to Vercel).
+4. Optionally set `CONTACT_FROM_EMAIL` to an address on your verified domain.
 
-Then run `npm install resend` and add the env variables.
+Messages include the sender's address as `Reply-To`, so replies go straight back
+to them. With no credentials configured the route logs submissions to the server
+console, which is handy for local development.
 
 ---
 
