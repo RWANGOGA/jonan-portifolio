@@ -94,7 +94,7 @@ function FeaturedCard({ project }: { project: Project }) {
           {project.tag}
         </span>
         <h2 style={{
-          fontSize: "clamp(22px, 3vw, 32px)", fontWeight: 600,
+          fontSize: "clamp(22px, 3vw, 32px)", fontWeight: 700,
           letterSpacing: "-0.6px", lineHeight: 1.2,
           color: "var(--text)",
         }}>
@@ -180,7 +180,7 @@ function TallCard({ project, delay = 0 }: { project: Project; delay?: number }) 
         opacity: hovered ? 1 : 0.7, transition: "opacity 0.2s",
       }}>{project.tag}</span>
       <h3 style={{
-        fontSize: "17px", fontWeight: 600, letterSpacing: "-0.3px",
+        fontSize: "17px", fontWeight: 700, letterSpacing: "-0.3px",
         lineHeight: 1.3, color: "var(--text)",
       }}>{project.title}</h3>
       <p style={{
@@ -256,7 +256,7 @@ function WideCard({ project, delay = 0 }: { project: Project; delay?: number }) 
           marginBottom: "10px", opacity: hovered ? 1 : 0.7, transition: "opacity 0.2s",
         }}>{project.tag}</span>
         <h3 style={{
-          fontSize: "16px", fontWeight: 600, letterSpacing: "-0.3px",
+          fontSize: "16px", fontWeight: 700, letterSpacing: "-0.3px",
           lineHeight: 1.3, color: "var(--text)",
         }}>{project.title}</h3>
       </div>
@@ -338,7 +338,7 @@ function CompactCard({ project, delay = 0, shape = "sq" }: {
           opacity: hovered ? 1 : 0.65, transition: "opacity 0.2s",
         }}>{project.tag}</span>
         <h3 style={{
-          fontSize: "15px", fontWeight: 600, letterSpacing: "-0.2px",
+          fontSize: "15px", fontWeight: 700, letterSpacing: "-0.2px",
           lineHeight: 1.35, color: "var(--text)",
         }}>{project.title}</h3>
         <p style={{
@@ -392,7 +392,7 @@ export default function WorkPage() {
         gap: "24px", alignItems: "end", marginBottom: "64px",
       }} className="work-header">
         <h1 style={{
-          fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 600,
+          fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700,
           letterSpacing: "-1.4px", color: "var(--text)", lineHeight: 1.08,
         }}>
           Projects &amp;<br />research
