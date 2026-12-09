@@ -44,7 +44,7 @@ export default function HomeClient({ name, tagline, status, skillChips, featured
           position: "absolute", top: "30%", left: "50%",
           transform: "translate(-50%, -50%)",
           width: "700px", height: "400px", borderRadius: "50%",
-          background: "radial-gradient(ellipse, rgba(111,169,155,0.14) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse, rgba(111,169,155,0.07) 0%, transparent 70%)",
           pointerEvents: "none",
         }} />
 
@@ -327,7 +327,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div style={{
           position: "absolute", pointerEvents: "none",
           width: "240px", height: "240px", borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(111,169,155,0.14) 0%, transparent 65%)",
+          background: "radial-gradient(circle, rgba(111,169,155,0.07) 0%, transparent 65%)",
           left: pos.x - 120, top: pos.y - 120,
           transition: "left 0.04s linear, top 0.04s linear",
         }} />

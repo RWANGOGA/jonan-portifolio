@@ -2,44 +2,44 @@
 
 @layer base {
   :root {
-    /* ── Surfaces — warm cream, white cards ── */
-    --bg:          hsl(43 33% 97%);
-    --bg-card:     hsl(0 0% 100%);
-    --bg-card-2:   hsl(45 16% 94%);
-    --bg-input:    hsl(45 20% 98%);
+    /* ── Surfaces — warm cream, translucent white cards ── */
+    --bg:          hsl(43 30% 98%);
+    --bg-card:     hsl(0 0% 100% / 0.72);
+    --bg-card-2:   hsl(45 18% 96% / 0.85);
+    --bg-input:    hsl(0 0% 100% / 0.85);
 
-    /* ── Borders — soft warm grey ── */
-    --border:      hsl(45 12% 88%);
-    --border-mid:  hsl(45 10% 80%);
-    --border-hi:   hsl(90 5% 62%);
+    /* ── Borders — very light warm grey ── */
+    --border:      hsl(45 12% 91%);
+    --border-mid:  hsl(45 10% 85%);
+    --border-hi:   hsl(90 5% 70%);
 
-    /* ── Typography — near-black on cream ── */
-    --text:        hsl(0 0% 8%);        /* primary                       */
-    --text-2:      hsl(90 5% 35%);      /* secondary — muted foreground  */
-    --text-3:      hsl(90 5% 48%);      /* tertiary                      */
+    /* ── Typography — softened ink, never pure black ── */
+    --text:        hsl(0 0% 17%);
+    --text-2:      hsl(90 5% 40%);
+    --text-3:      hsl(90 5% 56%);
 
-    /* ── Accent — sage / sea-glass ── */
-    --accent:      hsl(171 32% 40%);
-    --accent-dim:  hsl(171 32% 58% / 0.12);
-    --accent-line: hsl(171 32% 58% / 0.30);
+    /* ── Accent — pale sea-glass, used as a tint ── */
+    --accent:      hsl(171 26% 48%);
+    --accent-dim:  hsl(171 32% 58% / 0.09);
+    --accent-line: hsl(171 32% 58% / 0.22);
 
-    /* ── Availability — deep sage ── */
-    --avail:       hsl(171 35% 32%);
-    --avail-dim:   hsl(171 35% 45% / 0.12);
-    --avail-line:  hsl(171 35% 45% / 0.30);
+    /* ── Availability — soft sage wash ── */
+    --avail:       hsl(171 26% 42%);
+    --avail-dim:   hsl(171 30% 50% / 0.09);
+    --avail-line:  hsl(171 30% 50% / 0.20);
 
-    /* ── Tag palette — muted, readable on cream ── */
-    --tag-platform: hsl(190 22% 40%);
-    --tag-full:     hsl(103 22% 32%);
-    --tag-research: hsl(330 18% 42%);
-    --tag-health:   hsl(171 30% 33%);
-    --tag-civic:    hsl(43 35% 33%);
-    --tag-web:      hsl(190 22% 40%);
-    --tag-commerce: hsl(25 45% 40%);
-    --tag-edu:      hsl(262 16% 44%);
-    --tag-tools:    hsl(90 5% 38%);
-    --tag-devops:   hsl(103 22% 32%);
-    --tag-security: hsl(330 18% 42%);
+    /* ── Tag palette — washed out, low saturation ── */
+    --tag-platform: hsl(190 16% 48%);
+    --tag-full:     hsl(103 16% 42%);
+    --tag-research: hsl(330 14% 50%);
+    --tag-health:   hsl(171 22% 42%);
+    --tag-civic:    hsl(43 26% 42%);
+    --tag-web:      hsl(190 16% 48%);
+    --tag-commerce: hsl(25 32% 50%);
+    --tag-edu:      hsl(262 12% 52%);
+    --tag-tools:    hsl(90 4% 48%);
+    --tag-devops:   hsl(103 16% 42%);
+    --tag-security: hsl(330 14% 50%);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,7 +57,7 @@
 
   a { color: inherit; text-decoration: none; }
 
-  ::selection { background: var(--accent); color: var(--bg); }
+  ::selection { background: var(--accent-line); color: var(--text); }
 
   ::-webkit-scrollbar { width: 3px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
