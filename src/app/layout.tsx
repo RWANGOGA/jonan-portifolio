@@ -1,19 +1,36 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { meta } from "@/lib/data";
+import { siteUrl } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-const siteUrl =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: `${meta.name} — Portfolio`,
   title: { default: `${meta.name} — ${meta.title}`, template: `%s | ${meta.name}` },
   description: meta.bio,
+  keywords: [
+    "Jonan Akandwanaho",
+    "software engineer",
+    "full-stack developer",
+    "cloud infrastructure",
+    "cybersecurity",
+    "machine learning",
+    "Next.js",
+    "FastAPI",
+    "Uganda",
+    "Japan",
+  ],
+  authors: [{ name: meta.name, url: meta.github }],
+  creator: meta.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -30,21 +47,36 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#FAF8F5",
+  colorScheme: "light",
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: meta.name,
+  jobTitle: meta.title,
+  description: meta.tagline,
+  url: siteUrl,
+  email: `mailto:${meta.email}`,
+  sameAs: [meta.github, meta.huggingface],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={inter.variable}>
       <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Nav />
-        <main style={{ paddingTop: "64px" }}>{children}</main>
+        <main id="main" style={{ paddingTop: "64px" }}>{children}</main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
       </body>
     </html>
   );

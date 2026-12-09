@@ -1,8 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { meta } from "@/lib/data";
+
+const subscribe = () => () => {};
+const getYear = () => new Date().getFullYear();
+const getServerYear = () => null;
 
 const links = [
   { href: "/", label: "Home" },
@@ -12,11 +16,7 @@ const links = [
 ];
 
 export default function Footer() {
-  const [year, setYear] = useState<number | null>(null);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const year = useSyncExternalStore(subscribe, getYear, getServerYear);
 
   return (
     <footer style={{ borderTop: "1px solid var(--border)", marginTop: "100px" }}>
@@ -85,7 +85,7 @@ export default function Footer() {
         display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px",
       }}>
         <span style={{ fontSize: "12px", color: "var(--text-3)" }}>
-          {year !== null ? `© ${year} ${meta.name}` : ""}
+          {year ? `© ${year} ${meta.name}` : `© ${meta.name}`}
         </span>
         <span style={{ fontSize: "12px", color: "var(--text-3)" }}>Next.js · TypeScript</span>
       </div>

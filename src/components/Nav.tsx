@@ -55,7 +55,7 @@ export default function Nav() {
           {links.map(l => {
             const active = pathname === l.href;
             return (
-              <Link key={l.href} href={l.href} style={{
+              <Link key={l.href} href={l.href} aria-current={active ? "page" : undefined} style={{
                 fontSize: "13px", fontWeight: 400,
                 color: active ? "var(--text)" : "var(--text-2)",
                 padding: "7px 14px", borderRadius: "6px",
@@ -96,7 +96,9 @@ export default function Nav() {
         {/* Mobile burger */}
         <button onClick={() => setOpen(o => !o)} className="burger"
           style={{ background: "none", border: "none", cursor: "pointer", padding: "6px", color: "var(--text-2)", display: "none" }}
-          aria-label="Toggle menu">
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
             {open
               ? (<><line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/></>)
@@ -108,12 +110,13 @@ export default function Nav() {
 
       {/* Mobile drawer */}
       {open && (
-        <div style={{
+        <div id="mobile-menu" style={{
           backgroundColor: "var(--bg-card)", borderTop: "1px solid var(--border)",
           padding: "12px 24px 20px", display: "flex", flexDirection: "column", gap: "2px",
         }}>
           {links.map(l => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} style={{
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}
+              aria-current={pathname === l.href ? "page" : undefined} style={{
               fontSize: "15px", fontWeight: 400, padding: "11px 8px",
               color: pathname === l.href ? "var(--text)" : "var(--text-2)",
               borderBottom: "1px solid var(--border)",

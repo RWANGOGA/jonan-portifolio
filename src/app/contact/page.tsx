@@ -83,16 +83,17 @@ export default function ContactPage() {
             Send a message
           </h2>
 
-          <Field label="Name" type="text" value={form.name}
+          <Field label="Name" type="text" value={form.name} autoComplete="name"
             onChange={v => setForm(f => ({ ...f, name: v }))} required />
-          <Field label="Email" type="email" value={form.email}
+          <Field label="Email" type="email" value={form.email} autoComplete="email"
             onChange={v => setForm(f => ({ ...f, email: v }))} required />
 
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-            <label style={{ fontSize: "12px", fontWeight: 500, color: "var(--text-3)", letterSpacing: "0.2px" }}>
+            <label htmlFor="contact-message" style={{ fontSize: "12px", fontWeight: 500, color: "var(--text-3)", letterSpacing: "0.2px" }}>
               Message
             </label>
-            <textarea required rows={6} value={form.message}
+            <textarea id="contact-message" name="message" required rows={6} value={form.message}
+              autoComplete="off" aria-required="true"
               onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
               placeholder="Describe what you&apos;re working on."
               style={{
@@ -105,7 +106,7 @@ export default function ContactPage() {
             />
           </div>
 
-          <button type="submit" disabled={status === "loading"} style={{
+          <button type="submit" disabled={status === "loading"} aria-busy={status === "loading"} style={{
             fontSize: "13px", fontWeight: 500, color: "var(--text)",
             backgroundColor: "var(--bg-card)", border: "1px solid var(--border-mid)",
             borderRadius: "6px", padding: "13px 24px",
@@ -121,12 +122,12 @@ export default function ContactPage() {
           </button>
 
           {status === "success" && (
-            <p style={{ fontSize: "13px", color: "var(--avail)", borderLeft: "2px solid var(--avail)", paddingLeft: "12px" }}>
+            <p role="status" style={{ fontSize: "13px", color: "var(--avail)", borderLeft: "2px solid var(--avail)", paddingLeft: "12px" }}>
               Message received. I&apos;ll respond within 24 hours.
             </p>
           )}
           {status === "error" && (
-            <p style={{ fontSize: "13px", color: "hsl(0 72% 45%)", borderLeft: "2px solid hsl(0 72% 45%)", paddingLeft: "12px" }}>
+            <p role="alert" style={{ fontSize: "13px", color: "hsl(0 72% 45%)", borderLeft: "2px solid hsl(0 72% 45%)", paddingLeft: "12px" }}>
               {errorMsg}
             </p>
           )}
@@ -178,14 +179,16 @@ function Row({ label, value, border }: { label: string; value: string; border?: 
   );
 }
 
-function Field({ label, type, value, onChange, required }: {
+function Field({ label, type, value, onChange, required, autoComplete }: {
   label: string; type: string; value: string;
-  onChange: (v: string) => void; required?: boolean;
+  onChange: (v: string) => void; required?: boolean; autoComplete?: string;
 }) {
+  const id = `contact-${label.toLowerCase()}`;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-      <label style={{ fontSize: "12px", fontWeight: 500, color: "var(--text-3)", letterSpacing: "0.2px" }}>{label}</label>
-      <input type={type} required={required} value={value}
+      <label htmlFor={id} style={{ fontSize: "12px", fontWeight: 500, color: "var(--text-3)", letterSpacing: "0.2px" }}>{label}</label>
+      <input id={id} name={id} type={type} required={required} value={value}
+        autoComplete={autoComplete} aria-required={required || undefined}
         onChange={e => onChange(e.target.value)}
         style={{
           backgroundColor: "var(--bg-input)", border: "1px solid var(--border)",

@@ -367,7 +367,6 @@ function getVariant(index: number, hasUrl: boolean): Variant {
 }
 
 const compactShapes: Array<"sq" | "tl" | "br" | "bl"> = ["tl", "sq", "br", "bl", "tl", "br"];
-let compactCount = 0;
 
 /* ═══════════════════════════════════════
    PAGE
@@ -376,7 +375,20 @@ export default function WorkPage() {
   const [active, setActive] = useState("All");
   const filtered = active === "All" ? projects : projects.filter(p => p.tag === active);
 
-  compactCount = 0;
+  // Precompute each card's variant (and compact shape) so rendering stays pure.
+  let compactIndex = 0;
+  const cards = filtered.map((p, i) => {
+    const variant = getVariant(i, !!p.url && p.url !== "#");
+    return {
+      project: p,
+      variant,
+      delay: (i % 4) * 70,
+      shape:
+        variant === "compact"
+          ? compactShapes[compactIndex++ % compactShapes.length]
+          : undefined,
+    };
+  });
 
   return (
     <div style={{ maxWidth: "1120px", margin: "0 auto", padding: "72px 32px 100px" }}>
@@ -434,10 +446,7 @@ export default function WorkPage() {
         display: "grid", gridTemplateColumns: "repeat(2, 1fr)",
         gap: "16px",
       }} className="work-grid">
-        {filtered.map((p, i) => {
-          const variant = getVariant(i, !!p.url && p.url !== "#");
-          const delay = (i % 4) * 70;
-
+        {cards.map(({ project: p, variant, delay, shape }) => {
           if (variant === "featured") {
             return <FeaturedCard key={p.id} project={p} />;
           }
@@ -445,8 +454,6 @@ export default function WorkPage() {
             return <WideCard key={p.id} project={p} delay={delay} />;
           }
           if (variant === "compact") {
-            const shape = compactShapes[compactCount % compactShapes.length];
-            compactCount++;
             return <CompactCard key={p.id} project={p} delay={delay} shape={shape} />;
           }
           return <TallCard key={p.id} project={p} delay={delay} />;
