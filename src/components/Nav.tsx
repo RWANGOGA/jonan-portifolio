@@ -34,7 +34,7 @@ export default function Nav() {
   return (
     <header style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-      backgroundColor: scrolled ? "rgba(12,12,14,0.94)" : "transparent",
+      backgroundColor: scrolled ? "rgba(250,248,245,0.92)" : "transparent",
       backdropFilter: scrolled ? "blur(20px)" : "none",
       borderBottom: `1px solid ${scrolled ? "var(--border)" : "transparent"}`,
       transition: "background-color 0.4s, border-color 0.4s",
