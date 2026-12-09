@@ -13,10 +13,10 @@
     --border-mid:  hsl(45 10% 85%);
     --border-hi:   hsl(90 5% 70%);
 
-    /* ── Typography — softened ink, never pure black ── */
-    --text:        hsl(0 0% 17%);
-    --text-2:      hsl(90 5% 40%);
-    --text-3:      hsl(90 5% 56%);
+    /* ── Typography — bold black, high contrast ── */
+    --text:        hsl(0 0% 5%);
+    --text-2:      hsl(0 0% 15%);
+    --text-3:      hsl(90 3% 30%);
 
     /* ── Accent — pale sea-glass, used as a tint ── */
     --accent:      hsl(171 26% 48%);

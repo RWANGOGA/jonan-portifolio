@@ -46,7 +46,7 @@ export default function Image() {
           <span
             style={{
               fontSize: 20,
-              fontWeight: 600,
+              fontWeight: 700,
               letterSpacing: 4,
               color: "#595B55",
               textTransform: "uppercase",

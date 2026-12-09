@@ -67,16 +67,16 @@ export default function HomeClient({ name, tagline, status, skillChips, featured
           {/* Name — two-tone, large */}
           <div style={{ marginBottom: "32px" }}>
             <h1 style={{
-              fontSize: "clamp(52px, 9vw, 96px)", fontWeight: 600,
+              fontSize: "clamp(52px, 9vw, 96px)", fontWeight: 700,
               lineHeight: 0.95, letterSpacing: "-3px",
               color: "var(--text)", display: "block",
             }}>
               {first}
             </h1>
             <h1 style={{
-              fontSize: "clamp(52px, 9vw, 96px)", fontWeight: 600,
+              fontSize: "clamp(52px, 9vw, 96px)", fontWeight: 700,
               lineHeight: 0.95, letterSpacing: "-3px",
-              color: "var(--text-3)", display: "block",
+              color: "var(--text)", display: "block",
             }}>
               {last}
             </h1>
@@ -84,8 +84,8 @@ export default function HomeClient({ name, tagline, status, skillChips, featured
 
           {/* Title line */}
           <p style={{
-            fontSize: "clamp(14px, 1.6vw, 18px)", color: "var(--text-2)",
-            fontWeight: 400, letterSpacing: "-0.2px", marginBottom: "20px",
+            fontSize: "clamp(14px, 1.6vw, 18px)", color: "var(--text)",
+            fontWeight: 600, letterSpacing: "-0.2px", marginBottom: "20px",
             maxWidth: "600px", lineHeight: 1.5,
           }}>
             Software Engineer — Full-Stack · Cloud · Cybersecurity · Machine Learning
@@ -93,7 +93,7 @@ export default function HomeClient({ name, tagline, status, skillChips, featured
 
           {/* Tagline */}
           <p style={{
-            fontSize: "15px", color: "var(--text-3)", lineHeight: 1.8,
+            fontSize: "15px", color: "var(--text-2)", lineHeight: 1.8,
             maxWidth: "520px", marginBottom: "56px",
           }}>
             {tagline}
@@ -115,7 +115,7 @@ export default function HomeClient({ name, tagline, status, skillChips, featured
           {/* Skill chips — brighter, larger */}
           <div>
             <p style={{
-              fontSize: "10px", fontWeight: 600, letterSpacing: "1.2px",
+              fontSize: "10px", fontWeight: 700, letterSpacing: "1.2px",
               color: "var(--text-3)", textTransform: "uppercase", marginBottom: "12px",
             }}>
               Technologies
@@ -125,7 +125,7 @@ export default function HomeClient({ name, tagline, status, skillChips, featured
                 <span key={s} style={{
                   fontSize: "12px", padding: "5px 13px", borderRadius: "4px",
                   backgroundColor: "var(--bg-card)", border: "1px solid var(--border-mid)",
-                  color: "var(--text-2)", letterSpacing: "0.1px", fontWeight: 400,
+                  color: "var(--text)", letterSpacing: "0.1px", fontWeight: 500,
                 }}>
                   {s}
                 </span>
@@ -180,13 +180,13 @@ export default function HomeClient({ name, tagline, status, skillChips, featured
           }}>
             <div>
               <p style={{
-                fontSize: "11px", fontWeight: 600, letterSpacing: "1.2px",
+                fontSize: "11px", fontWeight: 700, letterSpacing: "1.2px",
                 color: "var(--text-3)", textTransform: "uppercase", marginBottom: "10px",
               }}>
                 Selected work
               </p>
               <h2 style={{
-                fontSize: "clamp(24px, 3.5vw, 36px)", fontWeight: 600,
+                fontSize: "clamp(24px, 3.5vw, 36px)", fontWeight: 700,
                 letterSpacing: "-0.8px", color: "var(--text)", lineHeight: 1.1,
               }}>
                 Featured projects
@@ -335,7 +335,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       {/* Tag */}
       <span style={{
-        fontSize: "11px", fontWeight: 600, letterSpacing: "0.5px",
+        fontSize: "11px", fontWeight: 700, letterSpacing: "0.5px",
         color, textTransform: "uppercase",
         opacity: hovered ? 1 : 0.8, transition: "opacity 0.2s",
       }}>
@@ -344,7 +344,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       {/* Title */}
       <h3 style={{
-        fontSize: "16px", fontWeight: 600, letterSpacing: "-0.3px",
+        fontSize: "16px", fontWeight: 700, letterSpacing: "-0.3px",
         color: hovered ? "var(--text)" : "var(--text)",
         lineHeight: 1.35,
       }}>

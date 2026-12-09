@@ -29,7 +29,7 @@ function ReadPara({ children, delay = 0 }: { children: React.ReactNode; delay?: 
   const { ref, visible } = useReveal(0.1);
   return (
     <p ref={ref} style={{
-      fontSize: "15px", lineHeight: 1.9, marginBottom: 0,
+      fontSize: "15px", fontWeight: 500, lineHeight: 1.9, marginBottom: 0,
       color: visible ? "var(--text)" : "var(--text-3)",
       transition: `color 0.7s ease ${delay}ms`,
     }}>
@@ -321,10 +321,10 @@ export default function AboutClient() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2px", backgroundColor: "var(--border)", marginBottom: "2px" }} className="intro-grid">
         <Reveal style={{ backgroundColor: "var(--bg-card)", padding: "52px 44px", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "340px" }}>
           <div>
-            <h1 style={{ fontSize: "clamp(32px, 4.5vw, 52px)", fontWeight: 500, letterSpacing: "-1.4px", lineHeight: 1.08, color: "var(--text)" }}>
+            <h1 style={{ fontSize: "clamp(32px, 4.5vw, 52px)", fontWeight: 700, letterSpacing: "-1.4px", lineHeight: 1.08, color: "var(--text)" }}>
               Software<br />engineer.
             </h1>
-            <p style={{ fontSize: "clamp(32px, 4.5vw, 52px)", fontWeight: 500, letterSpacing: "-1.4px", lineHeight: 1.08, color: "var(--text-3)" }}>
+            <p style={{ fontSize: "clamp(32px, 4.5vw, 52px)", fontWeight: 700, letterSpacing: "-1.4px", lineHeight: 1.08, color: "var(--text-2)" }}>
               Builder.<br />Researcher.
             </p>
           </div>
@@ -349,7 +349,7 @@ export default function AboutClient() {
           { label: "Hugging Face", value: "huggingface.co/Akandwanaho", href: meta.huggingface },
         ].map((f, i) => (
           <Reveal key={f.label} delay={i * 60} style={{ backgroundColor: "var(--bg-card)", padding: "24px 28px" }}>
-            <p style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "1px", color: "var(--text-3)", textTransform: "uppercase", marginBottom: "8px" }}>{f.label}</p>
+            <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "1px", color: "var(--text-3)", textTransform: "uppercase", marginBottom: "8px" }}>{f.label}</p>
             {f.href
               ? <a href={f.href} target="_blank" rel="noopener noreferrer" className="fact-link">{f.value}</a>
               : <p style={{ fontSize: "13px", color: "var(--text-2)", lineHeight: 1.5 }}>{f.value}</p>
@@ -373,7 +373,7 @@ export default function AboutClient() {
           <Reveal key={e.level} delay={i * 80}>
             <div style={{ display: "grid", gridTemplateColumns: "180px 1fr", gap: "2px", backgroundColor: "var(--border)" }} className="edu-row">
               <div style={{ backgroundColor: "var(--bg-card)", padding: "28px 24px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                <p style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.8px", color: "var(--text-3)", textTransform: "uppercase" }}>{e.level}</p>
+                <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.8px", color: "var(--text-3)", textTransform: "uppercase" }}>{e.level}</p>
                 {e.period && <p style={{ fontSize: "12px", color: "var(--text-3)", marginTop: "16px" }}>{e.period}</p>}
               </div>
               <div style={{ backgroundColor: i === education.length - 1 ? "var(--bg-card)" : "var(--bg)", padding: "28px 32px" }}>
