@@ -18,7 +18,7 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#111118",
+          backgroundColor: "#FAF8F5",
           padding: "72px 80px",
           position: "relative",
         }}
@@ -31,7 +31,7 @@ export default function Image() {
             left: 0,
             right: 0,
             height: 4,
-            backgroundColor: "#9b9fc0",
+            backgroundColor: "#72B6AC",
           }}
         />
 
@@ -48,7 +48,7 @@ export default function Image() {
               fontSize: 20,
               fontWeight: 600,
               letterSpacing: 4,
-              color: "#787890",
+              color: "#595B55",
               textTransform: "uppercase",
             }}
           >
@@ -60,9 +60,9 @@ export default function Image() {
               alignItems: "center",
               gap: 10,
               fontSize: 20,
-              color: "#7aaa82",
-              backgroundColor: "rgba(122,170,130,0.1)",
-              border: "1px solid rgba(122,170,130,0.25)",
+              color: "#2F6F63",
+              backgroundColor: "rgba(114,182,172,0.14)",
+              border: "1px solid rgba(114,182,172,0.34)",
               borderRadius: 8,
               padding: "8px 18px",
             }}
@@ -72,7 +72,7 @@ export default function Image() {
                 width: 10,
                 height: 10,
                 borderRadius: "50%",
-                backgroundColor: "#7aaa82",
+                backgroundColor: "#2F6F63",
                 display: "flex",
               }}
             />
@@ -87,7 +87,7 @@ export default function Image() {
               fontSize: 78,
               fontWeight: 700,
               letterSpacing: -2.5,
-              color: "#f0f0f6",
+              color: "#141414",
               lineHeight: 1.1,
             }}
           >
@@ -98,7 +98,7 @@ export default function Image() {
               marginTop: 16,
               fontSize: 38,
               fontWeight: 400,
-              color: "#b8b8cc",
+              color: "#44473F",
               letterSpacing: -0.5,
             }}
           >
@@ -108,7 +108,7 @@ export default function Image() {
             style={{
               marginTop: 28,
               fontSize: 26,
-              color: "#787890",
+              color: "#595B55",
               lineHeight: 1.5,
               maxWidth: 920,
             }}
@@ -123,10 +123,10 @@ export default function Image() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #2c2c3c",
+            borderTop: "1px solid #E4E1DA",
             paddingTop: 28,
             fontSize: 22,
-            color: "#787890",
+            color: "#595B55",
           }}
         >
           <span>{meta.location} · Remote</span>

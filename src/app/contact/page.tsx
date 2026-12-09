@@ -126,7 +126,7 @@ export default function ContactPage() {
             </p>
           )}
           {status === "error" && (
-            <p style={{ fontSize: "13px", color: "#a06060", borderLeft: "2px solid #a06060", paddingLeft: "12px" }}>
+            <p style={{ fontSize: "13px", color: "hsl(0 72% 45%)", borderLeft: "2px solid hsl(0 72% 45%)", paddingLeft: "12px" }}>
               {errorMsg}
             </p>
           )}

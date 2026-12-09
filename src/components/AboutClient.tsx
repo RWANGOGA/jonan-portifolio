@@ -84,7 +84,7 @@ function LightOrb({ x, y }: { x: number; y: number }) {
     <div style={{
       position: "absolute", pointerEvents: "none",
       width: "220px", height: "220px", borderRadius: "50%",
-      background: "radial-gradient(circle, rgba(255,255,255,0.052) 0%, transparent 68%)",
+      background: "radial-gradient(circle, rgba(111,169,155,0.14) 0%, transparent 68%)",
       left: x - 110, top: y - 110,
       transition: "left 0.04s linear, top 0.04s linear",
     }} />
@@ -174,12 +174,12 @@ function DisciplineCard({ title, description, index, delay }: {
 
 // Distinct accent tones per category — desaturated, matching the palette
 const skillAccents: Record<string, string> = {
-  "Languages":               "#7c8fa6",
-  "Frontend & Mobile":       "#7a8c7e",
-  "Backend & Infrastructure":"#7d9494",
-  "Cloud & DevOps":          "#9a9070",
-  "Cybersecurity":           "#957d8a",
-  "Machine Learning":        "#8880a0",
+  "Languages":               "hsl(190 22% 40%)",
+  "Frontend & Mobile":       "hsl(103 22% 32%)",
+  "Backend & Infrastructure":"hsl(171 30% 33%)",
+  "Cloud & DevOps":          "hsl(43 35% 33%)",
+  "Cybersecurity":           "hsl(330 18% 42%)",
+  "Machine Learning":        "hsl(262 16% 44%)",
 };
 
 // A wider set of shapes so 6 cards all look different
