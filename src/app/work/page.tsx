@@ -41,7 +41,7 @@ function Orb({ x, y, size = 240 }: { x: number; y: number; size?: number }) {
     <div style={{
       position: "absolute", pointerEvents: "none",
       width: size, height: size, borderRadius: "50%",
-      background: `radial-gradient(circle, rgba(255,255,255,0.048) 0%, transparent 68%)`,
+      background: `radial-gradient(circle, rgba(111,169,155,0.14) 0%, transparent 68%)`,
       left: x - size / 2, top: y - size / 2,
       transition: "left 0.04s linear, top 0.04s linear",
     }} />
