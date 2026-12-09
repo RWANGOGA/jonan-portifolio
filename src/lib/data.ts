@@ -97,6 +97,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "ai-dojo",
+    tag: "Platform",
+    title: "AI Dojo — Japanese Language Trainer",
+    description:
+      "Immersive Japanese language role-play trainer. Learners practice real-time voice conversations with AI characters across 8+ realistic scenario domains — restaurants, travel, business, healthcare, shopping, and school life — with instant feedback, XP, and streak tracking.",
+    url: "https://dojojapanese.com",
+  },
+  {
     id: "ai-avatar",
     tag: "Platform",
     title: "AI Avatar & Interview Platform",
