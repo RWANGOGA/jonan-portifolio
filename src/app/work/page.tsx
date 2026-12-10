@@ -391,7 +391,13 @@ export default function WorkPage() {
   });
 
   return (
-    <div style={{ maxWidth: "1120px", margin: "0 auto", padding: "72px 32px 100px" }}>
+    <div style={{ maxWidth: "1120px", margin: "0 auto", padding: "72px 32px 100px", position: "relative", zIndex: 1 }}>
+
+      {/* Christmas background wash */}
+      <div aria-hidden className="xmas-layer">
+        <span className="xmas-glow xmas-glow-red" />
+        <span className="xmas-glow xmas-glow-green" />
+      </div>
 
       {/* Header */}
       <p style={{

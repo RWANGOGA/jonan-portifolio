@@ -101,7 +101,7 @@ export const projects: Project[] = [
     tag: "Platform",
     title: "AI Dojo — Japanese Language Trainer",
     description:
-      "Immersive Japanese language role-play trainer. Learners practice real-time voice conversations with AI characters across 8+ realistic scenario domains — restaurants, travel, business, healthcare, shopping, and school life — with instant feedback, XP, and streak tracking.",
+      "AI-Dojo is a role-play language trainer: learners hold real-time voice conversations with AI characters across 100+ scenarios in 30+ languages — restaurants, travel, business, healthcare, shopping, and school life — and get instant feedback on pronunciation, grammar, and fluency, with XP, streaks, and a no-signup tryout.",
     url: "https://dojojapanese.com",
   },
   {
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     tag: "Platform",
     title: "AI Avatar & Interview Platform",
     description:
-      "Multilingual conversational platform built for Akademia. Three.js/VRM avatar frontend, FastAPI backend with PostgreSQL and Redis, Deepgram for speech recognition, Groq for language generation, and Edge-TTS for synthesis. Supports English and Japanese. Led a nine-person engineering team.",
+      "Embeddable 3D avatar platform for enterprise and education, built for Akademia. Lifelike avatars talk by voice and text through candidate interviews, medical intake, sales demos, meeting translation, and language role-play, with viseme lip-sync and iframe embedding. Three.js/VRM frontend, FastAPI with PostgreSQL and Redis, Deepgram, Groq, and Edge-TTS; I led a nine-person team.",
     url: "https://ai-avatar.akademia.co.jp",
   },
   {
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     tag: "Full-stack",
     title: "Dyna Wisdom Uganda — ai-pod.net",
     description:
-      "Full production rebuild for a consulting firm. Next.js frontend with Framer Motion, FastAPI backend, transactional email via Resend, containerised with Docker, and deployed behind Nginx. Handled the rebrand end-to-end.",
+      "Dyna Wisdom Uganda's product site — a portfolio page walking through the Akademia line: AI Avatar, Virtual World, AI POD daily reporting, UgaJapa translation API, AI Dojo, and AI Recruiter, each with where to try it. Next.js with Framer Motion, FastAPI backend, Resend email, Docker and Nginx; I handled the rebrand end-to-end.",
     url: "https://ai-pod.net/products",
   },
   {
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     tag: "Health",
     title: "Simtack — Clinical Triage System",
     description:
-      "Flutter and FastAPI triage application designed for patients with speech impairments. Features a 3D anatomical body map for symptom localisation, SHAP-based explainability for clinical decisions, and a RAG module over anatomy reference texts. IEEE Access paper under revision.",
+      "A tactile human digital twin for accessible medical triage. Flutter web and FastAPI, with a 3D anatomical body map patients point at to localise symptoms, SHAP-based explainability for clinical decisions, and a RAG module over anatomy texts. Runs offline; IEEE Access paper under revision.",
     url: "https://rwangoga.github.io/Simulation-app",
   },
   {
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     tag: "Health",
     title: "AMR-CDS",
     description:
-      "Antimicrobial resistance clinical decision support system. FastAPI and SQLModel backend with a PostgreSQL data layer, Expo React Native mobile client, and a discussion channel restricted to verified medical staff.",
+      "Steward AMR — antimicrobial-resistance surveillance and stewardship for Ugandan hospitals, offline-ready as a web app or Android APK. Search organisms and antibiotics, read antibiograms, track consumption in AMC/DDD, follow UCG 2023 guidance and WHO AWaRe, plus a clinical assistant. FastAPI and SQLModel on PostgreSQL, Expo React Native client, and a discussion channel restricted to verified medical staff.",
     url: "https://rwangoga.github.io/medical/",
   },
   {
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     tag: "Web",
     title: "Global Internship & Jobs Platform",
     description:
-      "Web platform for connecting students and graduates with internship and employment opportunities across borders.",
+      "BrighterWorks — the placement office in software. Connects students, graduates, universities, and employers through verified placements, and publishes every listing's requirements (eligible courses, minimum grade, documents, supervisor testimonial) so students see their eligibility before applying. Browsing needs no account.",
     url: "https://rwangoga.github.io/Global-inetrnship",
   },
   {
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     tag: "Commerce",
     title: "Mu Katale — Market Platform",
     description:
-      "Central digital marketplace serving hotels, schools, restaurants, and households around Wandegeya Market. Vendor tools for inventory management, order tracking, and payment processing.",
+      "A central marketplace for fresh produce around Wandegeya Market. Shoppers browse farm-sourced vegetables and fruit with per-farm pricing in Ugandan shillings and live stock status, while vendors list their own harvests for households, hotels, schools, and restaurants.",
     url: "https://rwangoga.github.io/clone-central-market-repo/",
   },
   {
