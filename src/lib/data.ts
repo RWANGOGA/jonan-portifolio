@@ -1,5 +1,5 @@
 export const meta = {
-  name: "Jonan Akandwanaho",
+  name: "Akandwanaho Jonan",
   title: "Software Engineer",
   tagline: "Software engineer working across the full stack, cloud infrastructure, cybersecurity, and machine learning.",
   bio: "I design and build production systems — from distributed backends and cloud-native infrastructure to security-focused architectures, machine learning pipelines, and cross-platform applications. Working remotely with clients in Uganda, Japan, and beyond.",

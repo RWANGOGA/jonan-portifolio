@@ -23,10 +23,10 @@
     --accent-dim:  hsl(171 32% 58% / 0.09);
     --accent-line: hsl(171 32% 58% / 0.22);
 
-    /* ── Availability — soft sage wash ── */
-    --avail:       hsl(171 26% 42%);
-    --avail-dim:   hsl(171 30% 50% / 0.09);
-    --avail-line:  hsl(171 30% 50% / 0.20);
+    /* ── Availability — Christmas red ── */
+    --avail:       hsl(357 62% 40%);
+    --avail-dim:   hsl(357 70% 48% / 0.08);
+    --avail-line:  hsl(357 70% 48% / 0.24);
 
     /* ── Tag palette — washed out, low saturation ── */
     --tag-platform: hsl(190 16% 48%);
@@ -56,6 +56,23 @@
   }
 
   a { color: inherit; text-decoration: none; }
+
+  /* Christmas name — deep red ↔ evergreen sheen, slow drift */
+  @keyframes christmas-drift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  .christmas-name {
+    background-image: linear-gradient(100deg, #8E1B1F 0%, #1F5C3D 50%, #8E1B1F 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: christmas-drift 14s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .christmas-name { animation: none; background-position: 50% 50%; }
+  }
 
   ::selection { background: var(--accent-line); color: var(--text); }
 

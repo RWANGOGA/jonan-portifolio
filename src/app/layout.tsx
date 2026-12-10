@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: { default: `${meta.name} — ${meta.title}`, template: `%s | ${meta.name}` },
   description: meta.bio,
   keywords: [
-    "Jonan Akandwanaho",
+    "Akandwanaho Jonan",
     "software engineer",
     "full-stack developer",
     "cloud infrastructure",

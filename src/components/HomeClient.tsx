@@ -66,17 +66,15 @@ export default function HomeClient({ name, tagline, status, skillChips, featured
 
           {/* Name — two-tone, large */}
           <div style={{ marginBottom: "32px" }}>
-            <h1 style={{
+            <h1 className="christmas-name" style={{
               fontSize: "clamp(52px, 9vw, 96px)", fontWeight: 700,
-              lineHeight: 0.95, letterSpacing: "-3px",
-              color: "var(--text)", display: "block",
+              lineHeight: 0.95, letterSpacing: "-3px", display: "block",
             }}>
               {first}
             </h1>
-            <h1 style={{
+            <h1 className="christmas-name" style={{
               fontSize: "clamp(52px, 9vw, 96px)", fontWeight: 700,
-              lineHeight: 0.95, letterSpacing: "-3px",
-              color: "var(--text)", display: "block",
+              lineHeight: 0.95, letterSpacing: "-3px", display: "block",
             }}>
               {last}
             </h1>
