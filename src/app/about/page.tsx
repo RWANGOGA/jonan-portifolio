@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Software engineer working across full-stack development, cloud infrastructure, cybersecurity, and machine learning — based in East Africa, working with clients in Uganda and Japan.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About | Jonan Akandwanaho",
+    title: "About | Akandwanaho Jonan",
     description: "Software engineer working across full-stack development, cloud infrastructure, cybersecurity, and machine learning — based in East Africa, working with clients in Uganda and Japan.",
     url: "/about",
   },
