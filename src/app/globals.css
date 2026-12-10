@@ -74,6 +74,41 @@
     .christmas-name { animation: none; background-position: 50% 50%; }
   }
 
+  /* Christmas background wash — drifting red and evergreen glows */
+  @keyframes xmas-drift-a {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(60px, 40px, 0); }
+  }
+  @keyframes xmas-drift-b {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(-70px, -50px, 0); }
+  }
+  .xmas-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .xmas-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+  }
+  .xmas-glow-red {
+    width: 720px; height: 720px; top: -240px; left: -200px;
+    background: radial-gradient(circle, rgba(142, 27, 31, 0.34) 0%, transparent 70%);
+    animation: xmas-drift-a 18s ease-in-out infinite;
+  }
+  .xmas-glow-green {
+    width: 860px; height: 860px; bottom: -300px; right: -240px;
+    background: radial-gradient(circle, rgba(31, 92, 61, 0.34) 0%, transparent 70%);
+    animation: xmas-drift-b 22s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-glow-red, .xmas-glow-green { animation: none; }
+  }
+
   ::selection { background: var(--accent-line); color: var(--text); }
 
   /* Visible keyboard focus everywhere, mouse clicks unaffected */
