@@ -1,6 +1,6 @@
 /**
  * Applies pending SQL migrations and seeds the project list on first run.
- * Runs from the web container's start command, before `next dev`.
+ * Used by `npm run db:migrate` and by `vercel-build`.
  */
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -10,6 +10,7 @@ const root = process.cwd();
 const migrationsDir = path.join(root, "db", "migrations");
 const seedFile = path.join(root, "db", "seed", "projects.json");
 const SEED_MARKER = "seed:projects-v1";
+const LOCK_KEY = "portfolio:migrations";
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL_DIRECT || process.env.DATABASE_URL,
@@ -27,9 +28,7 @@ async function waitForDatabase() {
   }
 }
 
-async function run() {
-  await waitForDatabase();
-
+async function applyMigrations() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS schema_migrations (
       name text PRIMARY KEY,
@@ -85,6 +84,23 @@ async function run() {
   }
 
   console.log("[migrate] database is up to date");
+}
+
+async function run() {
+  await waitForDatabase();
+
+  // Serialise concurrent builds (for example a preview and production deploy
+  // starting at the same time) so two processes cannot apply a migration twice.
+  const lock = await pool.connect();
+  try {
+    await lock.query(`SELECT pg_advisory_lock(hashtext('${LOCK_KEY}'))`);
+    await applyMigrations();
+  } finally {
+    await lock
+      .query(`SELECT pg_advisory_unlock(hashtext('${LOCK_KEY}'))`)
+      .catch(() => {});
+    lock.release();
+  }
 }
 
 run()
