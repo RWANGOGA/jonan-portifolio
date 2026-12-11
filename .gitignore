@@ -55,3 +55,6 @@ yarn-error.log*
 .kiro/
 .kombai/
 AGENTS.md
+
+# locally uploaded images (compose uses a named volume in the sandbox)
+/uploads

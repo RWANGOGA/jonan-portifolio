@@ -13,6 +13,7 @@ const links = [
   { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
   { href: "/contact", label: "Contact" },
+  { href: "/login", label: "Client sign in" },
 ];
 
 export default function Footer() {
