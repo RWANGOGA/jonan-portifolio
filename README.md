@@ -1,10 +1,10 @@
 # Jonan Akandwanaho — Portfolio
 
-Personal portfolio for **Jonan Akandwanaho**, Software Engineer.  
-Built with Next.js 16, React 19, TypeScript 5, and Tailwind CSS 4.
+Personal portfolio for **Jonan Akandwanaho**, Software Engineer.
+Built with Next.js 16, React 19, TypeScript 5, Tailwind CSS 4, and Postgres.
 
-**Live:** _set `SITE_URL` in your environment after first deploy_  
-**GitHub:** https://github.com/RWANGOGA/portifolia-jonan
+**Live:** _set `SITE_URL` in your environment after first deploy_
+**GitHub:** https://github.com/RWANGOGA/jonan-portifolio
 
 ---
 
@@ -12,12 +12,38 @@ Built with Next.js 16, React 19, TypeScript 5, and Tailwind CSS 4.
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 16 (App Router, Turbopack) |
+| Framework | Next.js 16 (App Router, Turbopack, Cache Components) |
 | Language | TypeScript 5 |
 | Styling | Tailwind CSS 4 + CSS custom properties |
-| Font | Inter (Google Fonts) |
-| API | Next.js Route Handlers (`/api/contact`) |
+| Font | Inter via `next/font` (self-hosted) |
+| Database | Postgres (Neon-ready) via `pg` |
+| Auth | JWT session cookie (`jose`) + `bcryptjs` passwords |
+| Contact | Formspree (client-side) with a `mailto:` fallback |
+| Uploads | Project covers stored in Postgres and served from `/uploads/...` |
 | Deployment | Vercel |
+
+---
+
+## Features
+
+- **Public site** — home, about, filterable work grid, contact form.
+- **Booking requests** — `/book` creates a `PENDING` booking, optionally linked
+  to the signed-in client. The owner is notified through Formspree.
+- **Client portal** — `/portal` shows a signed-in client their own bookings.
+- **Admin dashboard** — `/admin` manages published projects, cover images,
+  bookings, and (for the owner) staff accounts.
+- **Database-driven content** — projects are served from Postgres, not hardcoded.
+
+### Roles
+
+| Role | Access |
+|---|---|
+| `ADMIN` | Everything, including team management |
+| `STAFF` | Projects and bookings |
+| `CLIENT` | Client portal only |
+
+The first visit to `/setup` creates the owner (`ADMIN`) account. The page stops
+working as soon as an admin or staff account exists.
 
 ---
 
@@ -26,21 +52,32 @@ Built with Next.js 16, React 19, TypeScript 5, and Tailwind CSS 4.
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # Root layout — metadata, fonts, Nav, Footer
-│   ├── page.tsx                # Home — passes data to HomeClient
-│   ├── globals.css             # Design tokens (CSS custom properties)
-│   ├── about/page.tsx          # About — delegates to AboutClient
-│   ├── work/page.tsx           # Work — filterable project grid
-│   ├── contact/page.tsx        # Contact form + direct links
-│   ├── opengraph-image.tsx     # Generated OG/Twitter share image
-│   └── api/contact/route.ts   # POST /api/contact — sends email via Resend
-├── components/
-│   ├── Nav.tsx                 # Sticky navbar, mobile drawer
-│   ├── Footer.tsx              # Footer with year via useEffect
-│   ├── HomeClient.tsx          # Hero + featured projects (client)
-│   └── AboutClient.tsx         # Full about page with scroll reveals
+│   ├── layout.tsx              # Root layout — metadata, font, Nav, Footer
+│   ├── page.tsx                # Home — featured projects from Postgres
+│   ├── about/page.tsx          # About
+│   ├── work/                   # Work grid (client filter) + server page
+│   ├── contact/page.tsx        # Formspree form + mailto fallback
+│   ├── book/                   # Public booking request + server action
+│   ├── portal/page.tsx         # Client booking portal
+│   ├── admin/                  # Dashboard: projects, bookings, team
+│   ├── (auth)/                 # login, signup, first-run setup
+│   ├── uploads/[...path]/      # Serves cover images from Postgres
+│   ├── sitemap.ts / robots.ts  # SEO
+│   └── opengraph-image.tsx     # Generated OG/Twitter share image
+├── components/                 # Nav, Footer, forms, cards, admin UI
 └── lib/
-    └── data.ts                 # All content — edit here to update the site
+    ├── db.ts                   # Pooled Postgres client + transactions
+    ├── projects.ts             # Project repository
+    ├── bookings.ts             # Booking repository
+    ├── auth.ts                 # Sessions, guards, password hashing
+    ├── rate-limit.ts           # Postgres-backed rate limiting
+    ├── notify.ts               # Formspree booking notifications
+    ├── uploads.ts              # Image storage in Postgres
+    └── data.ts                 # Static profile copy
+db/
+├── migrations/                 # Ordered SQL migrations
+└── seed/projects.json          # Seed projects (applied once)
+scripts/migrate.mjs             # Applies migrations + seed
 ```
 
 ---
@@ -51,84 +88,93 @@ src/
 # 1. Install dependencies
 npm install
 
-# 2. Copy env template
+# 2. Copy the env template and fill in values
 cp .env.example .env.local
 
-# 3. Start dev server
+# 3. Apply migrations and seed the first projects
+npm run db:migrate
+
+# 4. Start the dev server
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. On a fresh database, visit `/setup` once to create
+the owner account.
+
+For a local database without Docker, any Postgres instance works —
+`DATABASE_URL=postgresql://user:password@localhost:5432/portfolio`.
 
 ---
 
-## Updating content
+## Environment variables
 
-Everything lives in **`src/lib/data.ts`**. No JSX to touch for copy changes:
+| Variable | Required | Purpose |
+|---|---|---|
+| `DATABASE_URL` | Yes | Postgres connection string (pooled for the app) |
+| `DATABASE_URL_DIRECT` | No | Direct connection used by migrations; falls back to `DATABASE_URL` |
+| `AUTH_SECRET` | Yes (production) | Signs the session cookie — `openssl rand -base64 32` |
+| `SITE_URL` | No | Canonical URL; Vercel's production URL is used as a fallback |
+| `NEXT_PUBLIC_FORMSPREE_ID` | No | Formspree form ID for the contact form and booking emails |
+| `FORMSPREE_BOOKING_ID` | No | Separate Formspree form for bookings (falls back to the public ID) |
 
-| Export | What it controls |
-|---|---|
-| `meta` | Name, title, bio, tagline, contact details, social links |
-| `education` | Education timeline entries |
-| `disciplines` | The six discipline cards on the About page |
-| `skills` | Skill category cards |
-| `projects` | All project cards on the Work page |
+`AUTH_SECRET` has an insecure development fallback so `next dev` works before
+it is configured. Production refuses to start without it.
+
+### Contact form
+
+The contact form posts directly to Formspree from the browser. To enable it:
+
+1. Create a form at https://formspree.io.
+2. Copy the ID from the endpoint (`https://formspree.io/f/<id>`).
+3. Set `NEXT_PUBLIC_FORMSPREE_ID` locally and on Vercel.
+
+When the ID is unset, submitting opens a pre-filled `mailto:` message instead.
+The page always offers a direct email link as a fallback.
+
+### Booking notifications
+
+Booking requests are always stored in Postgres and appear in `/admin/bookings`.
+To also receive an email, configure `FORMSPREE_BOOKING_ID` (or reuse
+`NEXT_PUBLIC_FORMSPREE_ID`). The booking action posts the request to Formspree
+after it is saved; a failed notification never loses the booking.
 
 ---
 
-## Deployment — Vercel (recommended)
+## Database migrations
 
-### First deploy
-
-1. Push this repo to GitHub (see below).
-2. Go to https://vercel.com/new and import the repo.
-3. Vercel auto-detects Next.js — no settings to change.
-4. Click **Deploy**.
-
-### Environment variables on Vercel
-
-In your Vercel project → **Settings → Environment Variables**, add:
-
-| Variable | Value |
-|---|---|
-| `SITE_URL` | Canonical site URL, e.g. `https://portifolia-jonan.vercel.app` (used for metadata and OG image URLs) |
-| `RESEND_API_KEY` | Your Resend API key (for real email from the contact form) |
-| `CONTACT_TO_EMAIL` | The address that receives submissions |
-| `CONTACT_FROM_EMAIL` | Optional sender, e.g. `Portfolio <hello@yourdomain.com>`; defaults to Resend's onboarding sender |
-
-`SITE_URL` is optional on Vercel — `VERCEL_PROJECT_PRODUCTION_URL` is used automatically when it is unset.
-
-For the contact form: if both `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are set, messages are emailed. If neither is set, submissions are logged to the function console instead. If only one is set, the route returns an error rather than silently dropping messages.
-
-### Redeploy after changes
+Migrations live in `db/migrations` and are tracked in `schema_migrations`.
+`scripts/migrate.mjs` applies pending files in order, then seeds
+`db/seed/projects.json` exactly once.
 
 ```bash
-git add .
-git commit -m "your message"
-git push
+npm run db:migrate
 ```
 
-Vercel redeploys automatically on every push to `main`.
+On Vercel, the `vercel-build` script runs migrations before `next build`, so a
+push to `main` keeps the schema up to date. `DATABASE_URL` must be present in
+the deployment environment.
+
+Uploaded cover images are stored in the `media` table (5 MB limit, JPEG / PNG /
+WebP / AVIF). This keeps them alive across serverless deployments; Vercel's
+local filesystem is ephemeral.
 
 ---
 
-## Push to GitHub
+## Deployment — Vercel
 
-```bash
-# Inside the project directory:
-git init
-git add .
-git commit -m "initial commit"
+1. Push this repo to GitHub.
+2. Import it at https://vercel.com/new.
+3. Add the environment variables above under **Settings → Environment
+   Variables** (at minimum `DATABASE_URL` and `AUTH_SECRET`).
+4. Deploy.
 
-# Create a new repo at github.com/RWANGOGA then:
-git remote add origin https://github.com/RWANGOGA/portifolia-jonan.git
-git branch -M main
-git push -u origin main
-```
+`NEXT_PUBLIC_*` values are inlined at build time, so changing
+`NEXT_PUBLIC_FORMSPREE_ID` requires a redeploy.
 
----
+After the first deploy, open `/setup` once to create the owner account, then
+sign in at `/login`.
 
-## Production build (local check)
+### Production build (local check)
 
 ```bash
 npm run build   # must complete with zero errors before pushing
@@ -137,25 +183,7 @@ npm start       # serve the production build on :3000
 
 ---
 
-## Contact form — email delivery
-
-The route at `src/app/api/contact/route.ts` already sends email through
-[Resend](https://resend.com); `resend` is installed as a dependency.
-
-To enable delivery:
-
-1. Create a Resend account and an API key.
-2. Verify a sending domain (or use `onboarding@resend.dev` for testing — it only
-   delivers to your own account address).
-3. Add `RESEND_API_KEY` and `CONTACT_TO_EMAIL` to `.env.local` (and to Vercel).
-4. Optionally set `CONTACT_FROM_EMAIL` to an address on your verified domain.
-
-Messages include the sender's address as `Reply-To`, so replies go straight back
-to them. With no credentials configured the route logs submissions to the server
-console, which is handy for local development.
-
----
-
 ## License
 
-All rights reserved. Code structure may be reused freely; content belongs to Jonan Akandwanaho.
+All rights reserved. Code structure may be reused freely; content belongs to
+Jonan Akandwanaho.

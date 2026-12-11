@@ -11,7 +11,9 @@ const migrationsDir = path.join(root, "db", "migrations");
 const seedFile = path.join(root, "db", "seed", "projects.json");
 const SEED_MARKER = "seed:projects-v1";
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL_DIRECT || process.env.DATABASE_URL,
+});
 
 async function waitForDatabase() {
   for (let attempt = 1; attempt <= 60; attempt++) {

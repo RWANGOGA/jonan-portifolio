@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import AuthForm from "@/components/auth/AuthForm";
 import { query } from "@/lib/db";
 import { setupAction } from "../actions";
@@ -12,6 +13,10 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function SetupPage() {
+  // Stop prerendering before the database call: this page must render per
+  // request, and `next build` must not need DATABASE_URL to succeed.
+  await connection();
+
   // Only dashboard accounts claim this page: clients can sign themselves up
   // before the owner sets the site up, and that must not lock the owner out.
   const rows = await query<{ count: string }>(

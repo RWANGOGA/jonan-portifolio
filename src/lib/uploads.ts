@@ -1,10 +1,5 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { randomUUID } from "node:crypto";
-
-/** Where uploaded images live. Compose points this at a persistent volume. */
-export const UPLOAD_DIR =
-  process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
+import { query } from "./db";
 
 const EXTENSIONS: Record<string, string> = {
   "image/jpeg": ".jpg",
@@ -15,7 +10,14 @@ const EXTENSIONS: Record<string, string> = {
 
 const MAX_BYTES = 5 * 1024 * 1024;
 
-/** Stores a public cover image and returns its permanent public path. */
+/**
+ * Stores a public cover image in Postgres and returns its permanent public
+ * path.
+ *
+ * Covers live in the database rather than on disk because Vercel's filesystem
+ * is ephemeral — a file written during one request is gone on the next
+ * instance.
+ */
 export async function storeImage(
   file: File
 ): Promise<{ path: string } | { error: string }> {
@@ -27,9 +29,27 @@ export async function storeImage(
     return { error: "Cover image must be under 5 MB." };
   }
 
-  await mkdir(UPLOAD_DIR, { recursive: true });
-  const name = `${randomUUID()}${extension}`;
-  await writeFile(path.join(UPLOAD_DIR, name), Buffer.from(await file.arrayBuffer()));
+  const id = `${randomUUID()}${extension}`;
+  await query("INSERT INTO media (id, content_type, data) VALUES ($1, $2, $3)", [
+    id,
+    file.type,
+    Buffer.from(await file.arrayBuffer()),
+  ]);
 
-  return { path: `/uploads/${name}` };
+  return { path: `/uploads/${id}` };
+}
+
+/** Removes a previously stored cover. Safe to call with an empty value. */
+export async function deleteImage(publicPath: string | null | undefined): Promise<void> {
+  if (!publicPath) return;
+
+  const id = publicPath.split("/").pop();
+  if (!id) return;
+
+  try {
+    await query("DELETE FROM media WHERE id = $1", [id]);
+  } catch (error) {
+    // A failed cleanup must not block deleting or updating the project.
+    console.error("[uploads] could not delete image:", error);
+  }
 }

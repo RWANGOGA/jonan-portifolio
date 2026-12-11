@@ -3,30 +3,70 @@
 import { useState } from "react";
 import { meta } from "@/lib/data";
 
-type Status = "idle" | "loading" | "success" | "error";
+type Status = "idle" | "loading" | "success" | "error" | "mailto";
+
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+
+function buildMailto(form: { name: string; email: string; message: string }) {
+  const subject = encodeURIComponent(
+    form.name.trim() ? `Portfolio enquiry from ${form.name.trim()}` : "Portfolio enquiry"
+  );
+  const body = encodeURIComponent(
+    `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+  );
+  return `mailto:${meta.email}?subject=${subject}&body=${body}`;
+}
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
+  const mailtoHref = buildMailto(form);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("loading");
     setErrorMsg("");
+
+    if (form.message.trim().length < 10) {
+      setStatus("error");
+      setErrorMsg("Message must be at least 10 characters.");
+      return;
+    }
+
+    const endpoint = FORMSPREE_ID
+      ? `https://formspree.io/f/${FORMSPREE_ID}`
+      : null;
+
+    // No Formspree form configured — hand off to the visitor's email app.
+    if (!endpoint) {
+      window.location.href = mailtoHref;
+      setStatus("mailto");
+      return;
+    }
+
+    setStatus("loading");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _replyto: form.email,
+          _subject: `Portfolio enquiry from ${form.name.trim() || "a visitor"}`,
+        }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
+      const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!res.ok || data?.ok === false) {
+        throw new Error("Formspree rejected the message.");
+      }
       setStatus("success");
       setForm({ name: "", email: "", message: "" });
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
+      setErrorMsg("Could not send right now.");
     }
   }
 
@@ -121,14 +161,27 @@ export default function ContactPage() {
             {status === "loading" ? "Sending…" : "Send message"}
           </button>
 
+          <p style={{ fontSize: "12px", color: "var(--text-3)" }}>
+            Prefer your own inbox?{" "}
+            <a href={mailtoHref} className="fact-link">Send it as an email</a>
+          </p>
+
           {status === "success" && (
             <p role="status" style={{ fontSize: "13px", color: "var(--avail)", borderLeft: "2px solid var(--avail)", paddingLeft: "12px" }}>
               Message received. I&apos;ll respond within 24 hours.
             </p>
           )}
+          {status === "mailto" && (
+            <p role="status" style={{ fontSize: "13px", color: "var(--text-2)", borderLeft: "2px solid var(--border-mid)", paddingLeft: "12px" }}>
+              No form service is configured, so your email app should be opening with
+              the message ready. If it didn&apos;t,{" "}
+              <a href={mailtoHref} className="fact-link">send it directly</a>.
+            </p>
+          )}
           {status === "error" && (
             <p role="alert" style={{ fontSize: "13px", color: "hsl(0 72% 45%)", borderLeft: "2px solid hsl(0 72% 45%)", paddingLeft: "12px" }}>
-              {errorMsg}
+              {errorMsg}{" "}
+              <a href={mailtoHref} className="fact-link">Email me directly instead</a>.
             </p>
           )}
         </form>

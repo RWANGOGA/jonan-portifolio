@@ -6,12 +6,13 @@ import { hashPassword, requireOwner, requireStaff } from "@/lib/auth";
 import { query } from "@/lib/db";
 import {
   deleteProject,
+  getProject,
   nextSortOrder,
   saveProject,
   setProjectPublished,
 } from "@/lib/projects";
 import { BOOKING_STATUSES, setBookingStatus, type BookingStatus } from "@/lib/bookings";
-import { storeImage } from "@/lib/uploads";
+import { deleteImage, storeImage } from "@/lib/uploads";
 
 export type ActionState = { error?: string };
 
@@ -52,6 +53,8 @@ export async function saveProjectAction(
     coverImage = stored.path;
   }
 
+  const previous = id ? await getProject(id) : null;
+
   await saveProject({
     id,
     title,
@@ -63,6 +66,11 @@ export async function saveProjectAction(
     published,
     sortOrder: Number.isFinite(sortOrder) ? sortOrder : 0,
   });
+
+  // Replacing a cover should not leave the old one in the database forever.
+  if (coverImage && previous?.coverImage && previous.coverImage !== coverImage) {
+    await deleteImage(previous.coverImage);
+  }
 
   revalidatePath("/");
   revalidatePath("/work");
@@ -87,7 +95,9 @@ export async function deleteProjectAction(formData: FormData): Promise<void> {
   const id = text(formData, "id");
   if (!id) return;
 
+  const project = await getProject(id);
   await deleteProject(id);
+  if (project?.coverImage) await deleteImage(project.coverImage);
   revalidatePath("/");
   revalidatePath("/work");
   revalidatePath("/admin/work");

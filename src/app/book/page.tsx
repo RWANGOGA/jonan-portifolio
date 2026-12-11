@@ -52,7 +52,7 @@ export default async function BookPage({
           </h1>
           <p style={{ fontSize: "15px", color: "var(--text-2)", lineHeight: 1.8, marginBottom: "24px" }}>
             Tell me what you need and when suits you. Every request is reviewed
-            personally and confirmed by email.
+            personally and I&apos;ll reply by email to confirm the time.
           </p>
           <p style={{ fontSize: "13px", color: "var(--text-3)", lineHeight: 1.8 }}>
             Signed in? Your request is saved to{" "}

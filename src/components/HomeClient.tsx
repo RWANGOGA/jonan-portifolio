@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { type Project } from "@/lib/projects";
+import ProjectCover from "@/components/ProjectCover";
 
 const tagColor: Record<string, string> = {
   "Platform":   "var(--tag-platform)",
@@ -339,6 +340,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       }}>
         {project.tag}
       </span>
+
+      {/* Cover */}
+      <ProjectCover src={project.coverImage} alt={project.title} />
 
       {/* Title */}
       <h3 style={{

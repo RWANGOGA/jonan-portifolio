@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { query } from "@/lib/db";
+import { query, withTransaction } from "@/lib/db";
 import {
   createSession,
   destroySession,
@@ -10,6 +10,7 @@ import {
   verifyPassword,
   type SessionUser,
 } from "@/lib/auth";
+import { checkRateLimit, requestKey } from "@/lib/rate-limit";
 
 export type AuthState = { error?: string };
 
@@ -33,6 +34,10 @@ export async function loginAction(
 
   if (!email || !password) {
     return { error: "Email and password are required." };
+  }
+
+  if (!(await checkRateLimit(await requestKey("login", email), 10, 15 * 60))) {
+    return { error: "Too many sign-in attempts. Please try again in a few minutes." };
   }
 
   const rows = await query<UserRow>(
@@ -72,17 +77,19 @@ export async function signupAction(
     return { error: "Password must be at least 8 characters." };
   }
 
-  const existing = await query<{ id: string }>("SELECT id FROM users WHERE email = $1", [
-    email,
-  ]);
-  if (existing[0]) return { error: "An account with that email already exists." };
+  if (!(await checkRateLimit(await requestKey("signup", email), 5, 60 * 60))) {
+    return { error: "Too many accounts created from this device. Please try later." };
+  }
 
   const rows = await query<SessionUser>(
     `INSERT INTO users (email, name, password_hash, role)
      VALUES ($1, $2, $3, 'CLIENT')
+     ON CONFLICT (email) DO NOTHING
      RETURNING id, email, name, role`,
     [email, name, await hashPassword(password)]
   );
+
+  if (!rows[0]) return { error: "An account with that email already exists." };
 
   await createSession(rows[0]);
   redirect("/portal");
@@ -105,21 +112,42 @@ export async function setupAction(
     return { error: "Password must be at least 8 characters." };
   }
 
-  const count = await query<{ count: string }>(
-    "SELECT COUNT(*)::text AS count FROM users WHERE role IN ('ADMIN', 'STAFF')"
-  );
-  if (Number(count[0]?.count ?? 0) > 0) {
+  if (!(await checkRateLimit(await requestKey("setup", email), 5, 60 * 60))) {
+    return { error: "Too many setup attempts. Please try again later." };
+  }
+
+  const passwordHash = await hashPassword(password);
+
+  let owner: SessionUser | null = null;
+  try {
+    owner = await withTransaction(async (client) => {
+      // Serialise concurrent setup attempts: only one request can pass the
+      // "no owner yet" check and insert the first admin.
+      await client.query("SELECT pg_advisory_xact_lock(hashtext('portfolio:setup'))");
+
+      const count = await client.query<{ count: string }>(
+        "SELECT COUNT(*)::text AS count FROM users WHERE role IN ('ADMIN', 'STAFF')"
+      );
+      if (Number(count.rows[0]?.count ?? 0) > 0) return null;
+
+      const inserted = await client.query<SessionUser>(
+        `INSERT INTO users (email, name, password_hash, role)
+         VALUES ($1, $2, $3, 'ADMIN')
+         RETURNING id, email, name, role`,
+        [email, name, passwordHash]
+      );
+      return inserted.rows[0] ?? null;
+    });
+  } catch (error) {
+    console.error("[auth] setup failed:", error);
+    return { error: "Could not create the owner account. Please try again." };
+  }
+
+  if (!owner) {
     return { error: "This site is already set up. Please sign in instead." };
   }
 
-  const rows = await query<SessionUser>(
-    `INSERT INTO users (email, name, password_hash, role)
-     VALUES ($1, $2, $3, 'ADMIN')
-     RETURNING id, email, name, role`,
-    [email, name, await hashPassword(password)]
-  );
-
-  await createSession(rows[0]);
+  await createSession(owner);
   redirect("/admin");
 }
 

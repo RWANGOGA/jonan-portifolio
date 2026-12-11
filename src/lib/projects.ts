@@ -75,6 +75,23 @@ export async function listPublishedProjects(limit?: number): Promise<Project[]> 
   });
 }
 
+/** Published projects marked as featured, in dashboard order. */
+export async function listFeaturedProjects(limit?: number): Promise<Project[]> {
+  const rows = await query<Row>(
+    `SELECT ${COLUMNS} FROM projects WHERE published = true AND featured = true
+     ORDER BY sort_order ASC, created_at ASC
+     ${limit ? "LIMIT $1" : ""}`,
+    limit ? [limit] : []
+  );
+  return rows.map((row) => {
+    const { featured, published, sortOrder, ...project } = toRecord(row);
+    void featured;
+    void published;
+    void sortOrder;
+    return project;
+  });
+}
+
 /** Every project, drafts included. */
 export async function listProjects(): Promise<ProjectRecord[]> {
   const rows = await query<Row>(

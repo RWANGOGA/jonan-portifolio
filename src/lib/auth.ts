@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import { query } from "./db";
@@ -58,7 +59,7 @@ export async function destroySession(): Promise<void> {
 }
 
 /** The signed-in user, re-read from the database so role changes apply at once. */
-export async function getSessionUser(): Promise<SessionUser | null> {
+export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const token = (await cookies()).get(COOKIE_NAME)?.value;
   if (!token) return null;
 
@@ -73,7 +74,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   } catch {
     return null;
   }
-}
+});
 
 export function isStaff(user: SessionUser | null): user is SessionUser {
   return !!user && (user.role === "ADMIN" || user.role === "STAFF");

@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth";
 import { BOOKING_SERVICES } from "@/lib/booking-options";
 import { createBooking } from "@/lib/bookings";
+import { notifyBooking } from "@/lib/notify";
+import { checkRateLimit, requestKey } from "@/lib/rate-limit";
 
 export type BookingFormState = { error?: string };
 
@@ -17,6 +19,11 @@ export async function requestBookingAction(
   formData: FormData
 ): Promise<BookingFormState> {
   const user = await getSessionUser();
+
+  // Hidden field humans never see. Bots that fill every input get rejected.
+  if (text(formData, "website")) {
+    return { error: "Could not submit this request." };
+  }
 
   const name = text(formData, "name") || user?.name || "";
   const email = (text(formData, "email") || user?.email || "").toLowerCase();
@@ -32,6 +39,12 @@ export async function requestBookingAction(
     return { error: "Please choose what you need help with." };
   }
 
+  if (!(await checkRateLimit(await requestKey("booking", email), 5, 60 * 60))) {
+    return {
+      error: "Too many booking requests from this device. Please try again later.",
+    };
+  }
+
   let preferred: string | null = null;
   if (preferredAt) {
     const parsed = new Date(preferredAt);
@@ -43,6 +56,14 @@ export async function requestBookingAction(
 
   await createBooking({
     userId: user?.id ?? null,
+    name,
+    email,
+    service,
+    preferredAt: preferred,
+    notes: notes || null,
+  });
+
+  await notifyBooking({
     name,
     email,
     service,

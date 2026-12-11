@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { type Project } from "@/lib/projects";
+import ProjectCover from "@/components/ProjectCover";
 
 /* ── tag colours ── */
 const tagColor: Record<string, string> = {
@@ -83,6 +84,12 @@ function FeaturedCard({ project }: { project: Project }) {
       }}
     >
       {hovered && <Orb x={pos.x} y={pos.y} size={360} />}
+
+      {project.coverImage && (
+        <div style={{ gridColumn: "1 / -1" }}>
+          <ProjectCover src={project.coverImage} alt={project.title} sizes="(max-width: 720px) 100vw, 1056px" priority />
+        </div>
+      )}
 
       {/* Left — number + title */}
       <div>
@@ -174,6 +181,7 @@ function TallCard({ project, delay = 0 }: { project: Project; delay?: number }) 
       }}
     >
       {hovered && <Orb x={pos.x} y={pos.y} />}
+      {project.coverImage && <ProjectCover src={project.coverImage} alt={project.title} />}
       <span style={{
         fontSize: "10px", fontWeight: 700, letterSpacing: "1px",
         color, textTransform: "uppercase",
@@ -249,6 +257,11 @@ function WideCard({ project, delay = 0 }: { project: Project; delay?: number }) 
       }}
     >
       {hovered && <Orb x={pos.x} y={pos.y} size={300} />}
+      {project.coverImage && (
+        <div style={{ gridColumn: "1 / -1" }}>
+          <ProjectCover src={project.coverImage} alt={project.title} sizes="(max-width: 720px) 100vw, 1056px" />
+        </div>
+      )}
       <div>
         <span style={{
           display: "block", fontSize: "10px", fontWeight: 700,
@@ -332,6 +345,7 @@ function CompactCard({ project, delay = 0, shape = "sq" }: {
           transition: "background-color 0.2s, border-color 0.2s",
         }}
       >
+        {project.coverImage && <ProjectCover src={project.coverImage} alt={project.title} />}
         <span style={{
           fontSize: "10px", fontWeight: 700, letterSpacing: "1px",
           color, textTransform: "uppercase",

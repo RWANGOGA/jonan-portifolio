@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { BOOKING_SERVICES } from "@/lib/booking-options";
 import type { BookingFormState } from "@/app/book/actions";
 
@@ -32,9 +32,25 @@ type Props = {
 
 export default function BookingForm({ action, defaults }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
+  const [preferredAt, setPreferredAt] = useState("");
+  const preferredIso = useRef<HTMLInputElement>(null);
+
+  function handleSubmit() {
+    // `datetime-local` has no timezone. Convert it to an absolute ISO instant
+    // in the visitor's browser before the server sees it.
+    if (preferredIso.current) {
+      preferredIso.current.value = preferredAt
+        ? new Date(preferredAt).toISOString()
+        : "";
+    }
+  }
 
   return (
-    <form action={formAction} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+    <form
+      action={formAction}
+      onSubmit={handleSubmit}
+      style={{ display: "flex", flexDirection: "column", gap: "18px" }}
+    >
       <div>
         <label htmlFor="name" style={labelStyle}>Full name</label>
         <input
@@ -74,12 +90,14 @@ export default function BookingForm({ action, defaults }: Props) {
         <label htmlFor="preferredAt" style={labelStyle}>Preferred date and time</label>
         <input
           id="preferredAt"
-          name="preferredAt"
           type="datetime-local"
+          value={preferredAt}
+          onChange={(event) => setPreferredAt(event.target.value)}
           style={fieldStyle}
         />
+        <input ref={preferredIso} type="hidden" name="preferredAt" />
         <p style={{ fontSize: "11px", color: "var(--text-3)", marginTop: "6px" }}>
-          I&apos;ll confirm the exact slot by email.
+          I&apos;ll review the request and reply by email to confirm the exact slot.
         </p>
       </div>
 
@@ -92,6 +110,22 @@ export default function BookingForm({ action, defaults }: Props) {
           placeholder="A sentence or two about what you want to build."
           style={{ ...fieldStyle, resize: "vertical" }}
         />
+      </div>
+
+      {/* Honeypot — visually hidden, ignored by people and most screen readers. */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          width: "1px",
+          height: "1px",
+          overflow: "hidden",
+          clip: "rect(0 0 0 0)",
+          whiteSpace: "nowrap",
+        }}
+      >
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
       {state?.error && (
