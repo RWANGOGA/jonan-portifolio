@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
-import { type Project } from "@/lib/data";
+import { type Project } from "@/lib/projects";
 
 const tagColor: Record<string, string> = {
   "Platform":   "var(--tag-platform)",
