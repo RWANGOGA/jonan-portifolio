@@ -8,6 +8,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const links = [
     { href: "/admin", label: "Overview" },
     { href: "/admin/work", label: "Work" },
+    { href: "/admin/bookings", label: "Bookings" },
     ...(user.role === "ADMIN" ? [{ href: "/admin/team", label: "Team" }] : []),
   ];
 

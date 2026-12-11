@@ -105,7 +105,9 @@ export async function setupAction(
     return { error: "Password must be at least 8 characters." };
   }
 
-  const count = await query<{ count: string }>("SELECT COUNT(*)::text AS count FROM users");
+  const count = await query<{ count: string }>(
+    "SELECT COUNT(*)::text AS count FROM users WHERE role IN ('ADMIN', 'STAFF')"
+  );
   if (Number(count[0]?.count ?? 0) > 0) {
     return { error: "This site is already set up. Please sign in instead." };
   }

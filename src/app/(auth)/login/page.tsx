@@ -22,7 +22,7 @@ export default async function LoginPage({
   if (user) redirect(homeFor(user));
 
   const [{ count }] = await query<{ count: string }>(
-    "SELECT COUNT(*)::text AS count FROM users"
+    "SELECT COUNT(*)::text AS count FROM users WHERE role IN ('ADMIN', 'STAFF')"
   );
   const needsSetup = Number(count) === 0;
   const { next } = await searchParams;
@@ -41,7 +41,7 @@ export default async function LoginPage({
             padding: "12px 14px",
           }}
         >
-          No accounts exist yet.{" "}
+          The dashboard has no owner yet.{" "}
           <Link href="/setup" style={{ color: "var(--text)", textDecoration: "underline" }}>
             Set up the dashboard
           </Link>

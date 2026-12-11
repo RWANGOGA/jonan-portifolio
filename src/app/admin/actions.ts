@@ -10,6 +10,7 @@ import {
   saveProject,
   setProjectPublished,
 } from "@/lib/projects";
+import { BOOKING_STATUSES, setBookingStatus, type BookingStatus } from "@/lib/bookings";
 import { storeImage } from "@/lib/uploads";
 
 export type ActionState = { error?: string };
@@ -91,6 +92,18 @@ export async function deleteProjectAction(formData: FormData): Promise<void> {
   revalidatePath("/work");
   revalidatePath("/admin/work");
   redirect("/admin/work?deleted=1");
+}
+
+export async function updateBookingStatusAction(formData: FormData): Promise<void> {
+  await requireStaff();
+  const id = text(formData, "id");
+  const status = text(formData, "status") as BookingStatus;
+  if (!id || !BOOKING_STATUSES.includes(status)) return;
+
+  await setBookingStatus(id, status);
+  revalidatePath("/admin/bookings");
+  revalidatePath("/portal");
+  redirect("/admin/bookings?updated=1");
 }
 
 export async function createStaffAction(
