@@ -28,24 +28,14 @@ export default async function LoginPage({
   const { next } = await searchParams;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "0px" }}>
       {needsSetup && (
-        <div
-          style={{
-            fontSize: "12px",
-            lineHeight: 1.7,
-            color: "var(--text-2)",
-            backgroundColor: "var(--accent-dim)",
-            border: "1px solid var(--accent-line)",
-            borderRadius: "8px",
-            padding: "12px 14px",
-          }}
-        >
+        <p className="admin-notice" style={{ marginBottom: "14px" }}>
           The dashboard has no owner yet.{" "}
           <Link href="/setup" style={{ color: "var(--text)", textDecoration: "underline" }}>
             Set up the dashboard
           </Link>
-        </div>
+        </p>
       )}
       <AuthForm mode="login" action={loginAction} next={next} />
     </div>

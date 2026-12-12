@@ -2,7 +2,7 @@
 
 import { useActionState, useRef, useState } from "react";
 import { BOOKING_SERVICES } from "@/lib/booking-options";
-import type { BookingFormState } from "@/app/book/actions";
+import type { BookingFormState } from "@/app/(site)/book/actions";
 
 const fieldStyle: React.CSSProperties = {
   width: "100%",
